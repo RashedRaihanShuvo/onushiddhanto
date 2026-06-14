@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -41,10 +42,8 @@ public interface SubmissionRepository extends JpaRepository<Submission, UUID> {
 
     // ── Contest-specific queries (used by RatingCalculationService) ───────────
 
-    /** All submissions within a contest — loaded once for batch processing. */
     List<Submission> findByContestId(UUID contestId);
 
-    /** Distinct student IDs who submitted at least once in a contest. */
     @Query("SELECT DISTINCT s.student.id FROM Submission s WHERE s.contest.id = :contestId")
     List<UUID> findDistinctParticipantIdsByContestId(@Param("contestId") UUID contestId);
 
@@ -54,12 +53,6 @@ public interface SubmissionRepository extends JpaRepository<Submission, UUID> {
     Optional<Submission> findFirstByStudentIdAndProblemIdAndContestIdAndVerdictOrderBySubmittedAtAsc(
             UUID studentId, UUID problemId, UUID contestId, Verdict verdict);
 
-    // ── Leaderboard query (phase 3) ───────────────────────────────────────────
-
-    /**
-     * Loads all submissions for a contest with student and problem eagerly fetched.
-     * Avoids N+1 queries when computing the in-memory leaderboard for 1000+ participants.
-     */
     @Query("""
             SELECT s FROM Submission s
             JOIN FETCH s.student
@@ -68,7 +61,6 @@ public interface SubmissionRepository extends JpaRepository<Submission, UUID> {
             """)
     List<Submission> findByContestIdWithDetails(@Param("contestId") UUID contestId);
 
-    /** How many times a student correctly solved problems in a contest. */
     @Query("""
             SELECT COUNT(DISTINCT s.problem.id) FROM Submission s
             WHERE s.contest.id = :contestId
@@ -79,4 +71,35 @@ public interface SubmissionRepository extends JpaRepository<Submission, UUID> {
             @Param("contestId") UUID contestId,
             @Param("studentId") UUID studentId
     );
+
+    // ── Dashboard queries (phase 4) ───────────────────────────────────────────
+
+    /** Recent submissions with problem eagerly fetched — avoids N+1 for dashboard. */
+    @Query("""
+            SELECT s FROM Submission s
+            JOIN FETCH s.problem
+            WHERE s.student.id = :studentId
+            ORDER BY s.submittedAt DESC
+            """)
+    List<Submission> findRecentWithProblem(@Param("studentId") UUID studentId, Pageable pageable);
+
+    /** All submissions since a given instant — used for streak and 30-day activity. */
+    @Query("""
+            SELECT s FROM Submission s
+            WHERE s.student.id = :studentId AND s.submittedAt >= :since
+            ORDER BY s.submittedAt DESC
+            """)
+    List<Submission> findByStudentIdSince(
+            @Param("studentId") UUID studentId,
+            @Param("since") Instant since
+    );
+
+    /** Distinct problems solved per category — used for dashboard category breakdown. */
+    @Query("""
+            SELECT s.problem.category, COUNT(DISTINCT s.problem.id)
+            FROM Submission s
+            WHERE s.student.id = :studentId AND s.verdict = 'CORRECT'
+            GROUP BY s.problem.category
+            """)
+    List<Object[]> countSolvedByCategory(@Param("studentId") UUID studentId);
 }

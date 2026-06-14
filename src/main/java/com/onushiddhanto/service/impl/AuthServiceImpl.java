@@ -61,8 +61,11 @@ public class AuthServiceImpl implements AuthService {
             throw new DuplicateResourceException("এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে");
         }
 
+        String username = resolveUsername(request.username(), request.name());
+
         User user = User.builder()
                 .name(request.name().trim())
+                .username(username)
                 .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
                 .role(Role.STUDENT)
@@ -81,14 +84,12 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse login(LoginRequest request) {
         String email = request.email().toLowerCase().trim();
 
-        // Load user first so we can update failure counters on bad credentials.
         User user = userRepository.findByEmail(email).orElse(null);
 
         try {
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(email, request.password()));
         } catch (LockedException e) {
-            // Already locked — re-throw so GlobalExceptionHandler maps it to 423.
             throw e;
         } catch (BadCredentialsException e) {
             if (user != null) {
@@ -97,7 +98,6 @@ public class AuthServiceImpl implements AuthService {
             throw e;
         }
 
-        // Authentication succeeded — reload user (ensure fresh state) and reset counters.
         if (user == null) {
             user = userRepository.findByEmail(email)
                     .orElseThrow(() -> new IllegalStateException("Authenticated user vanished: " + email));
@@ -117,7 +117,6 @@ public class AuthServiceImpl implements AuthService {
             throw new TokenRefreshException("রিফ্রেশ টোকেনের মেয়াদ শেষ বা বাতিল হয়েছে। আবার লগইন করুন।");
         }
 
-        // Rotate: revoke old token, issue new pair.
         stored.setRevoked(true);
         refreshTokenRepository.save(stored);
 
@@ -134,6 +133,35 @@ public class AuthServiceImpl implements AuthService {
     }
 
     // ── helpers ──────────────────────────────────────────────────────────────
+
+    private String resolveUsername(String requestedUsername, String name) {
+        if (requestedUsername != null && !requestedUsername.isBlank()) {
+            String candidate = requestedUsername.trim();
+            if (userRepository.existsByUsername(candidate)) {
+                throw new DuplicateResourceException("এই ইউজারনেম ইতিমধ্যে ব্যবহার হচ্ছে");
+            }
+            return candidate;
+        }
+        return generateUniqueUsername(name);
+    }
+
+    private String generateUniqueUsername(String name) {
+        // Produce a URL-safe base from the display name (ASCII only)
+        String base = name.toLowerCase()
+                .replaceAll("[^a-z0-9]", "_")
+                .replaceAll("_+", "_")
+                .replaceAll("^_|_$", "");
+
+        if (base.isEmpty()) base = "user";
+        if (base.length() > 40) base = base.substring(0, 40);
+
+        String candidate = base;
+        int suffix = 1;
+        while (userRepository.existsByUsername(candidate)) {
+            candidate = base + "_" + suffix++;
+        }
+        return candidate;
+    }
 
     private AuthResponse buildTokenPair(User user) {
         String accessToken = jwtService.generateAccessToken(user);
@@ -152,6 +180,7 @@ public class AuthServiceImpl implements AuthService {
                 refreshToken.getToken(),
                 jwtProperties.expirationMs(),
                 user.getName(),
+                user.getUsername(),
                 user.getEmail(),
                 user.getRole());
     }

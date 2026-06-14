@@ -51,4 +51,7 @@ public class StudentProfile extends BaseEntity {
     /** Average time (seconds) to solve a problem correctly. */
     @Column(name = "avg_solve_time_seconds")
     private Integer avgSolveTimeSeconds;
+
+    @Column(length = 500)
+    private String bio;
 }

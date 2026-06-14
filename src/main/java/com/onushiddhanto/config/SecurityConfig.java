@@ -58,6 +58,13 @@ public class SecurityConfig {
                         // Problem list is publicly browsable (no login required)
                         .requestMatchers(HttpMethod.GET, "/api/problems").permitAll()
 
+                        // ── Profile: public view, authenticated write ──────────
+                        .requestMatchers(HttpMethod.GET, "/api/profile/**").permitAll()
+
+                        // ── Global leaderboard: publicly browsable ─────────────
+                        .requestMatchers(HttpMethod.GET, "/api/leaderboard").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/leaderboard/category/**").permitAll()
+
                         // ── ADMIN only ────────────────────────────────────────
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 

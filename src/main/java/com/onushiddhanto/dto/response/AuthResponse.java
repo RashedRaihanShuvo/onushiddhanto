@@ -13,6 +13,7 @@ import java.util.UUID;
  * @param tokenType     always {@code "Bearer"}
  * @param expiresInMs   access token lifetime in milliseconds
  * @param name          user's display name
+ * @param username      user's unique handle (used in profile URLs)
  * @param email         user's email
  * @param role          user's role (ADMIN / PROBLEM_SETTER / STUDENT)
  */
@@ -23,12 +24,14 @@ public record AuthResponse(
         String tokenType,
         long expiresInMs,
         String name,
+        String username,
         String email,
         Role role
 ) {
     public static AuthResponse of(UUID userId, String accessToken, String refreshToken,
-                                   long expiresInMs, String name, String email, Role role) {
+                                   long expiresInMs, String name, String username,
+                                   String email, Role role) {
         return new AuthResponse(userId, accessToken, refreshToken, "Bearer",
-                expiresInMs, name, email, role);
+                expiresInMs, name, username, email, role);
     }
 }

@@ -18,7 +18,10 @@ import java.time.Instant;
 @Entity
 @Table(
         name = "users",
-        indexes = @Index(name = "idx_users_email", columnList = "email", unique = true)
+        indexes = {
+                @Index(name = "idx_users_email",    columnList = "email",    unique = true),
+                @Index(name = "idx_users_username", columnList = "username", unique = true)
+        }
 )
 @Getter
 @Setter
@@ -31,6 +34,9 @@ public class User extends BaseEntity {
 
     @Column(nullable = false, length = 120)
     private String name;
+
+    @Column(nullable = false, unique = true, length = 50)
+    private String username;
 
     @Column(nullable = false, unique = true, length = 180)
     private String email;

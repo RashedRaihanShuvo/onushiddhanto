@@ -27,6 +27,8 @@ import com.onushiddhanto.service.RatingCalculationService;
 import com.onushiddhanto.service.SubmissionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -55,6 +57,10 @@ public class SubmissionServiceImpl implements SubmissionService {
 
     @Override
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(value = "dashboard",       key = "#studentEmail"),
+            @CacheEvict(value = "dashboard-stats", key = "#studentEmail")
+    })
     public SubmissionResponse submitPractice(PracticeSubmissionRequest request, String studentEmail) {
         log.debug("Practice submission: student={}, problem={}", studentEmail, request.problemId());
 
@@ -97,6 +103,10 @@ public class SubmissionServiceImpl implements SubmissionService {
 
     @Override
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(value = "dashboard",       key = "#studentEmail"),
+            @CacheEvict(value = "dashboard-stats", key = "#studentEmail")
+    })
     public SubmissionResponse submitContest(
             ContestSubmissionRequest request, UUID contestId, String studentEmail) {
 

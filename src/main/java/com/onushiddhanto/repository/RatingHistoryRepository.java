@@ -5,7 +5,10 @@ import com.onushiddhanto.enums.Category;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -15,7 +18,7 @@ public interface RatingHistoryRepository extends JpaRepository<RatingHistory, UU
     Page<RatingHistory> findByStudentIdAndCategoryIsNullOrderByRecordedAtDesc(
             UUID studentId, Pageable pageable);
 
-    // Category sub-rating history, newest first
+    // Category sub-rating history, oldest first — for improvement graph
     List<RatingHistory> findByStudentIdAndCategoryOrderByRecordedAtAsc(
             UUID studentId, Category category);
 
@@ -24,4 +27,19 @@ public interface RatingHistoryRepository extends JpaRepository<RatingHistory, UU
 
     // All contest rating history rows — for building the full contest leaderboard
     List<RatingHistory> findByContestIdAndCategoryIsNull(UUID contestId);
+
+    // ── Dashboard / improvement graph queries (phase 4) ───────────────────────
+
+    /** Overall rating history since a given instant — for the 6-month graph. */
+    @Query("""
+            SELECT rh FROM RatingHistory rh
+            WHERE rh.student.id = :studentId
+              AND rh.category IS NULL
+              AND rh.recordedAt >= :since
+            ORDER BY rh.recordedAt ASC
+            """)
+    List<RatingHistory> findOverallHistorySince(
+            @Param("studentId") UUID studentId,
+            @Param("since") Instant since
+    );
 }
