@@ -9,6 +9,8 @@ export interface SubmissionResult {
   id: number;
   verdict: 'CORRECT' | 'WRONG';
   explanation?: string;
+  correctOptionId?: number;
+  timeTaken?: number;
   ratingChange?: number;
 }
 

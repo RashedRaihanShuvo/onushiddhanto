@@ -1,7 +1,8 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { problemApi } from '@/lib/api/problem.api';
+import { submissionApi, type SubmissionRequest } from '@/lib/api/submission.api';
 import type { ProblemFilter } from '@/lib/types/problem.types';
 
 export function useProblems(filter: ProblemFilter = {}) {
@@ -25,5 +26,15 @@ export function useRecommendedProblems() {
     queryKey: ['problems', 'recommended'],
     queryFn: () => problemApi.getRecommended(),
     staleTime: 1000 * 60 * 10,
+  });
+}
+
+export function usePracticeSubmit() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SubmissionRequest) => submissionApi.submitPractice(data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['problems'] });
+    },
   });
 }
