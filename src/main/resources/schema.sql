@@ -251,3 +251,36 @@ CREATE TABLE IF NOT EXISTS category_ratings (
 
 CREATE INDEX IF NOT EXISTS idx_category_ratings_student_id     ON category_ratings (student_id);
 CREATE INDEX IF NOT EXISTS idx_category_ratings_category_rating ON category_ratings (category, rating DESC);
+
+-- =============================================================
+--  contest_registrations  (added in phase 3)
+-- =============================================================
+CREATE TABLE IF NOT EXISTS contest_registrations (
+    id              UUID        NOT NULL DEFAULT gen_random_uuid(),
+    contest_id      UUID        NOT NULL,
+    student_id      UUID        NOT NULL,
+    registered_at   TIMESTAMPTZ NOT NULL,
+    created_at      TIMESTAMPTZ NOT NULL,
+    updated_at      TIMESTAMPTZ NOT NULL,
+
+    CONSTRAINT pk_contest_registrations PRIMARY KEY (id),
+    CONSTRAINT fk_contest_reg_contest FOREIGN KEY (contest_id) REFERENCES contests (id) ON DELETE CASCADE,
+    CONSTRAINT fk_contest_reg_student FOREIGN KEY (student_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT uq_contest_registration UNIQUE (contest_id, student_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_contest_reg_contest_id ON contest_registrations (contest_id);
+CREATE INDEX IF NOT EXISTS idx_contest_reg_student_id ON contest_registrations (student_id);
+
+-- =============================================================
+--  Contest status migration: UPCOMING → SCHEDULED; add new states
+-- =============================================================
+
+-- Migrate any rows that still carry the old 'UPCOMING' value
+UPDATE contests SET status = 'SCHEDULED' WHERE status = 'UPCOMING';
+
+-- Drop and recreate the check constraint to include DRAFT, SCHEDULED, RATED
+ALTER TABLE contests DROP CONSTRAINT IF EXISTS chk_contests_status;
+ALTER TABLE contests
+    ADD CONSTRAINT chk_contests_status
+    CHECK (status IN ('DRAFT', 'SCHEDULED', 'LIVE', 'ENDED', 'RATED'));

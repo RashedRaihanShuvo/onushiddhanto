@@ -114,6 +114,14 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 
+    // ── 409 Contest State ─────────────────────────────────────────────────────
+
+    @ExceptionHandler(ContestStateException.class)
+    public ResponseEntity<ApiErrorResponse> handleContestState(
+            ContestStateException ex, HttpServletRequest request) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), request);
+    }
+
     // ── 404 Not Found ─────────────────────────────────────────────────────────
 
     @ExceptionHandler(ResourceNotFoundException.class)

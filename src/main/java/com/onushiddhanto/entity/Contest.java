@@ -65,7 +65,7 @@ public class Contest extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     @Builder.Default
-    private ContestStatus status = ContestStatus.UPCOMING;
+    private ContestStatus status = ContestStatus.DRAFT;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by_id", nullable = false)

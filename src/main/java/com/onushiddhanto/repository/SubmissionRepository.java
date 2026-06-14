@@ -48,17 +48,35 @@ public interface SubmissionRepository extends JpaRepository<Submission, UUID> {
     @Query("SELECT DISTINCT s.student.id FROM Submission s WHERE s.contest.id = :contestId")
     List<UUID> findDistinctParticipantIdsByContestId(@Param("contestId") UUID contestId);
 
-    /**
-     * Count WRONG submissions by a student on a specific problem in a contest.
-     * Used to calculate penalty score before the first CORRECT attempt.
-     */
     long countByStudentIdAndProblemIdAndContestIdAndVerdict(
             UUID studentId, UUID problemId, UUID contestId, Verdict verdict);
 
-    /**
-     * First CORRECT submission by a student on a problem in a contest.
-     * Used to determine the time bonus (earliest solve = highest bonus).
-     */
     Optional<Submission> findFirstByStudentIdAndProblemIdAndContestIdAndVerdictOrderBySubmittedAtAsc(
             UUID studentId, UUID problemId, UUID contestId, Verdict verdict);
+
+    // ── Leaderboard query (phase 3) ───────────────────────────────────────────
+
+    /**
+     * Loads all submissions for a contest with student and problem eagerly fetched.
+     * Avoids N+1 queries when computing the in-memory leaderboard for 1000+ participants.
+     */
+    @Query("""
+            SELECT s FROM Submission s
+            JOIN FETCH s.student
+            JOIN FETCH s.problem
+            WHERE s.contest.id = :contestId
+            """)
+    List<Submission> findByContestIdWithDetails(@Param("contestId") UUID contestId);
+
+    /** How many times a student correctly solved problems in a contest. */
+    @Query("""
+            SELECT COUNT(DISTINCT s.problem.id) FROM Submission s
+            WHERE s.contest.id = :contestId
+              AND s.student.id = :studentId
+              AND s.verdict = 'CORRECT'
+            """)
+    int countDistinctSolvedByStudentInContest(
+            @Param("contestId") UUID contestId,
+            @Param("studentId") UUID studentId
+    );
 }

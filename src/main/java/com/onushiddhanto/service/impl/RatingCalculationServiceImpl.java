@@ -198,14 +198,11 @@ public class RatingCalculationServiceImpl implements RatingCalculationService {
                     "এই কন্টেস্টের rating ইতিমধ্যে calculate করা হয়েছে");
         }
 
-        // Transition contest to ENDED if it isn't already
-        if (contest.getStatus() == ContestStatus.UPCOMING) {
+        // Only ENDED or LIVE contests can have ratings calculated
+        if (contest.getStatus() == ContestStatus.DRAFT
+                || contest.getStatus() == ContestStatus.SCHEDULED) {
             throw new InvalidProblemStateException(
                     "কন্টেস্ট এখনো শুরু হয়নি। Rating calculate করা যাবে না।");
-        }
-        if (contest.getStatus() == ContestStatus.LIVE || contest.getStatus() == ContestStatus.ENDED) {
-            contest.setStatus(ContestStatus.ENDED);
-            contestRepository.save(contest);
         }
 
         // All problems in this contest, ordered by position
@@ -371,6 +368,10 @@ public class RatingCalculationServiceImpl implements RatingCalculationService {
                         submissionRepository.save(s);
                     });
         }
+
+        // Transition to RATED — final lifecycle state
+        contest.setStatus(ContestStatus.RATED);
+        contestRepository.save(contest);
 
         log.info("Contest {} rating calculation complete: {} participants processed",
                 contestId, results.size());

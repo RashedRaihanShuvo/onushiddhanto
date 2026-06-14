@@ -77,7 +77,15 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/submissions/**")
                                 .hasAnyRole("ADMIN", "PROBLEM_SETTER", "STUDENT")
 
-                        // ── Contest management (ADMIN only for write ops) ──────
+                        // ── Contest browsing: public ───────────────────────────
+                        .requestMatchers(HttpMethod.GET, "/api/contests/**").permitAll()
+
+                        // ── Contest registration: any authenticated user ────────
+                        // (fine-grained role check via @PreAuthorize in controller)
+                        .requestMatchers(HttpMethod.POST, "/api/contests/*/register")
+                                .authenticated()
+
+                        // ── Contest management (ADMIN only for all other writes) ─
                         .requestMatchers(HttpMethod.POST, "/api/contests/**")
                                 .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/contests/**")
