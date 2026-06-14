@@ -13,12 +13,8 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
+import java.util.UUID;
 
-/**
- * Base class for all persistent entities. Provides a generated identity and
- * audit timestamps populated automatically via Spring Data JPA auditing
- * (enabled by {@code @EnableJpaAuditing}).
- */
 @Getter
 @Setter
 @MappedSuperclass
@@ -26,8 +22,9 @@ import java.time.Instant;
 public abstract class BaseEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(columnDefinition = "uuid", updatable = false, nullable = false)
+    private UUID id;
 
     @CreatedDate
     @Column(nullable = false, updatable = false)
