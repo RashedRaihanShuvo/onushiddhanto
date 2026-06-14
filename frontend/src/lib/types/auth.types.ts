@@ -25,6 +25,8 @@ export interface RegisterRequest {
   email: string;
   password: string;
   username?: string;
+  grade: string;
+  institution: string;
 }
 
 export interface AuthResponse {
