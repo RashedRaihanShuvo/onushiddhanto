@@ -2,6 +2,7 @@ package com.onushiddhanto.entity;
 
 import com.onushiddhanto.enums.Category;
 import com.onushiddhanto.enums.Difficulty;
+import com.onushiddhanto.enums.ProblemStatus;
 import com.onushiddhanto.enums.ProblemType;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -89,6 +90,11 @@ public class Problem extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by_id", nullable = false)
     private User createdBy;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private ProblemStatus status = ProblemStatus.DRAFT;
 
     @Column(nullable = false)
     @Builder.Default

@@ -98,6 +98,14 @@ public class GlobalExceptionHandler {
                 "আপনার অ্যাকাউন্ট নিষ্ক্রিয় করা হয়েছে। সাহায্যের জন্য যোগাযোগ করুন।", request);
     }
 
+    // ── 400 Invalid Problem State ─────────────────────────────────────────────
+
+    @ExceptionHandler(InvalidProblemStateException.class)
+    public ResponseEntity<ApiErrorResponse> handleInvalidProblemState(
+            InvalidProblemStateException ex, HttpServletRequest request) {
+        return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
+    }
+
     // ── 404 Not Found ─────────────────────────────────────────────────────────
 
     @ExceptionHandler(ResourceNotFoundException.class)
