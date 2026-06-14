@@ -13,12 +13,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * A platform user (Admin, Problem Setter, or Student).
- *
- * <p>The password is never stored in plain text — only a BCrypt hash is
- * persisted in {@link #passwordHash}.</p>
- */
+import java.time.Instant;
+
 @Entity
 @Table(
         name = "users",
@@ -31,7 +27,6 @@ import lombok.Setter;
 @Builder
 public class User extends BaseEntity {
 
-    /** Default starting rating for a new student (Codeforces-style). */
     public static final int DEFAULT_RATING = 1200;
 
     @Column(nullable = false, length = 120)
@@ -47,7 +42,14 @@ public class User extends BaseEntity {
     @Column(nullable = false, length = 30)
     private Role role;
 
-    /** Overall rating across all categories. */
+    /** শ্রেণী (e.g. "Class 9", "HSC 1st Year") — optional at registration. */
+    @Column(length = 100)
+    private String grade;
+
+    /** ইনস্টিটিউশনের নাম — optional at registration. */
+    @Column(length = 200)
+    private String institution;
+
     @Column(name = "overall_rating", nullable = false)
     @Builder.Default
     private int overallRating = DEFAULT_RATING;
@@ -55,4 +57,16 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     @Builder.Default
     private boolean enabled = true;
+
+    /** Consecutive failed login attempts since last success. Reset on success. */
+    @Column(name = "failed_login_attempts", nullable = false)
+    @Builder.Default
+    private int failedLoginAttempts = 0;
+
+    /**
+     * When set and in the future, login is rejected with 423.
+     * Auto-unlocks once this timestamp passes.
+     */
+    @Column(name = "account_locked_until")
+    private Instant accountLockedUntil;
 }

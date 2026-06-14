@@ -3,19 +3,27 @@ package com.onushiddhanto.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Rate-limit configuration bound from {@code app.ratelimit.*}.
+ * Per-endpoint rate-limit configuration bound from {@code app.ratelimit.*}.
  *
- * <p>Per the proposal, contest submissions are throttled (e.g. 1 request per
- * 5 seconds) so a bot/script cannot take the free server down.</p>
- *
- * @param capacity      maximum number of tokens (requests) in a bucket
- * @param refillSeconds number of seconds over which the bucket fully refills
- * @param enabled       master switch for the rate-limit filter
+ * <ul>
+ *   <li>{@code login}      — 10 requests/min per IP (brute-force protection)</li>
+ *   <li>{@code submission} — 5 requests/min per authenticated user (contest fairness)</li>
+ *   <li>{@code general}    — 100 requests/min per IP (general API protection)</li>
+ * </ul>
  */
 @ConfigurationProperties(prefix = "app.ratelimit")
 public record RateLimitProperties(
-        int capacity,
-        int refillSeconds,
-        boolean enabled
+        boolean enabled,
+        EndpointLimit login,
+        EndpointLimit submission,
+        EndpointLimit general
 ) {
+    /**
+     * Token-bucket parameters for a single endpoint group.
+     *
+     * @param capacity      maximum tokens (burst size)
+     * @param refillSeconds window in which all tokens refill
+     */
+    public record EndpointLimit(int capacity, int refillSeconds) {
+    }
 }

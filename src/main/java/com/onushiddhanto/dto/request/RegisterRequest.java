@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * Payload for student self-registration.
+ * {@code grade} and {@code institution} are optional — students can fill them later.
  */
 public record RegisterRequest(
 
@@ -14,12 +15,20 @@ public record RegisterRequest(
         String name,
 
         @NotBlank(message = "ইমেইল দেওয়া আবশ্যক")
-        @Email(message = "সঠিক ইমেইল দিন")
-        @Size(max = 180)
+        @Email(message = "সঠিক ইমেইল ঠিকানা দিন")
+        @Size(max = 180, message = "ইমেইল সর্বোচ্চ ১৮০ অক্ষরের হতে পারবে")
         String email,
 
         @NotBlank(message = "পাসওয়ার্ড দেওয়া আবশ্যক")
         @Size(min = 8, max = 72, message = "পাসওয়ার্ড ৮ থেকে ৭২ অক্ষরের হতে হবে")
-        String password
+        String password,
+
+        /** শ্রেণী (e.g. "Class 9", "HSC 1st Year") — optional */
+        @Size(max = 100, message = "শ্রেণীর নাম সর্বোচ্চ ১০০ অক্ষরের হতে পারবে")
+        String grade,
+
+        /** ইনস্টিটিউশনের নাম — optional */
+        @Size(max = 200, message = "ইনস্টিটিউশনের নাম সর্বোচ্চ ২০০ অক্ষরের হতে পারবে")
+        String institution
 ) {
 }

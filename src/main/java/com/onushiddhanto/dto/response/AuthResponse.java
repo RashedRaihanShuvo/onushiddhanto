@@ -2,26 +2,33 @@ package com.onushiddhanto.dto.response;
 
 import com.onushiddhanto.enums.Role;
 
+import java.util.UUID;
+
 /**
- * Returned on successful registration or login.
+ * Returned on successful register, login, or token refresh.
  *
- * @param token       the signed JWT access token
- * @param tokenType   token scheme, always {@code "Bearer"}
- * @param expiresInMs token lifetime in milliseconds
- * @param name        the user's display name
- * @param email       the user's email
- * @param role        the user's role
+ * @param userId        the authenticated user's UUID
+ * @param accessToken   short-lived JWT (15 min) — send in Authorization header
+ * @param refreshToken  long-lived opaque token (7 days) — send to /api/auth/refresh
+ * @param tokenType     always {@code "Bearer"}
+ * @param expiresInMs   access token lifetime in milliseconds
+ * @param name          user's display name
+ * @param email         user's email
+ * @param role          user's role (ADMIN / PROBLEM_SETTER / STUDENT)
  */
 public record AuthResponse(
-        String token,
+        UUID userId,
+        String accessToken,
+        String refreshToken,
         String tokenType,
         long expiresInMs,
         String name,
         String email,
         Role role
 ) {
-    public static AuthResponse of(String token, long expiresInMs,
-                                  String name, String email, Role role) {
-        return new AuthResponse(token, "Bearer", expiresInMs, name, email, role);
+    public static AuthResponse of(UUID userId, String accessToken, String refreshToken,
+                                   long expiresInMs, String name, String email, Role role) {
+        return new AuthResponse(userId, accessToken, refreshToken, "Bearer",
+                expiresInMs, name, email, role);
     }
 }

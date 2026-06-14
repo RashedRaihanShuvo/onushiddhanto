@@ -1,9 +1,10 @@
 package com.onushiddhanto.security;
 
 import com.onushiddhanto.config.JwtProperties;
+import com.onushiddhanto.entity.User;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,10 @@ import java.util.function.Function;
 
 /**
  * Issues and validates JSON Web Tokens using the jjwt 0.12.x API.
+ *
+ * <p>Access tokens carry {@code userId}, {@code role}, and {@code name} claims
+ * and expire in 15 minutes. Refresh tokens are opaque UUIDs stored in the DB
+ * and are not issued here.</p>
  */
 @Service
 public class JwtService {
@@ -28,27 +33,24 @@ public class JwtService {
     }
 
     /**
-     * Generates a signed token for the given subject (email).
-     *
-     * @param subject     the user's email (token subject)
-     * @param extraClaims additional claims to embed, e.g. the role
+     * Generates a signed access token for the given user.
+     * Payload: sub=email, userId, role, name — expiry from {@code app.jwt.expiration-ms}.
      */
-    public String generateToken(String subject, Map<String, Object> extraClaims) {
-        Date now = new Date();
-        Date expiry = new Date(now.getTime() + properties.expirationMs());
-
-        return Jwts.builder()
-                .claims(extraClaims)
-                .subject(subject)
-                .issuer(properties.issuer())
-                .issuedAt(now)
-                .expiration(expiry)
-                .signWith(signingKey)
-                .compact();
+    public String generateAccessToken(User user) {
+        Map<String, Object> claims = Map.of(
+                "userId", user.getId().toString(),
+                "role", user.getRole().name(),
+                "name", user.getName()
+        );
+        return buildToken(user.getEmail(), claims, properties.expirationMs());
     }
 
     public String extractSubject(String token) {
         return extractClaim(token, Claims::getSubject);
+    }
+
+    public String extractUserId(String token) {
+        return extractClaim(token, c -> c.get("userId", String.class));
     }
 
     public <T> T extractClaim(String token, Function<Claims, T> resolver) {
@@ -57,7 +59,7 @@ public class JwtService {
 
     /**
      * @return {@code true} if the token is well-formed, correctly signed and
-     * matches the given subject; {@code false} otherwise.
+     *         matches the given subject (email); {@code false} otherwise.
      */
     public boolean isTokenValid(String token, String expectedSubject) {
         try {
@@ -67,6 +69,18 @@ public class JwtService {
         } catch (JwtException | IllegalArgumentException e) {
             return false;
         }
+    }
+
+    private String buildToken(String subject, Map<String, Object> claims, long ttlMs) {
+        Date now = new Date();
+        return Jwts.builder()
+                .claims(claims)
+                .subject(subject)
+                .issuer(properties.issuer())
+                .issuedAt(now)
+                .expiration(new Date(now.getTime() + ttlMs))
+                .signWith(signingKey)
+                .compact();
     }
 
     private Claims parseAllClaims(String token) {

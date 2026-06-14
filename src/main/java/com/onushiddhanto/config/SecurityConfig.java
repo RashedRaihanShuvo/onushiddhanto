@@ -5,6 +5,7 @@ import com.onushiddhanto.security.JwtAuthenticationFilter;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -19,18 +20,16 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfigurationSource;
 
 /**
- * Central Spring Security configuration: stateless JWT authentication,
- * BCrypt password hashing and RBAC via method security.
+ * Central Spring Security configuration: stateless JWT, BCrypt (strength 12),
+ * and fine-grained RBAC endpoint rules.
+ *
+ * <p>Role hierarchy (most → least privileged):
+ * ADMIN > PROBLEM_SETTER > STUDENT > anonymous</p>
  */
 @Configuration
 @EnableMethodSecurity
 @EnableConfigurationProperties({JwtProperties.class, RateLimitProperties.class})
 public class SecurityConfig {
-
-    private static final String[] PUBLIC_ENDPOINTS = {
-            "/api/auth/**",
-            "/actuator/health"
-    };
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CustomUserDetailsService userDetailsService;
@@ -51,8 +50,42 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
-                        .anyRequest().authenticated())
+
+                        // ── Public endpoints ─────────────────────────────────
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/actuator/health").permitAll()
+
+                        // Problem list is publicly browsable (no login required)
+                        .requestMatchers(HttpMethod.GET, "/api/problems").permitAll()
+
+                        // ── ADMIN only ────────────────────────────────────────
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                        // ── Problem management (ADMIN or PROBLEM_SETTER) ──────
+                        .requestMatchers(HttpMethod.POST, "/api/problems")
+                                .hasAnyRole("ADMIN", "PROBLEM_SETTER")
+                        .requestMatchers(HttpMethod.PUT, "/api/problems/**")
+                                .hasAnyRole("ADMIN", "PROBLEM_SETTER")
+                        .requestMatchers(HttpMethod.PATCH, "/api/problems/**")
+                                .hasAnyRole("ADMIN", "PROBLEM_SETTER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/problems/**")
+                                .hasAnyRole("ADMIN", "PROBLEM_SETTER")
+
+                        // ── Submissions (any authenticated user) ──────────────
+                        .requestMatchers(HttpMethod.POST, "/api/submissions")
+                                .hasAnyRole("ADMIN", "PROBLEM_SETTER", "STUDENT")
+
+                        // ── Contest management (ADMIN creates, all can view) ──
+                        .requestMatchers(HttpMethod.POST, "/api/contests")
+                                .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/contests/**")
+                                .hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/contests/**")
+                                .hasRole("ADMIN")
+
+                        // ── Everything else requires authentication ────────────
+                        .anyRequest().authenticated()
+                )
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class);
@@ -62,7 +95,8 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+        // strength=12 per requirements (slightly slower than default 10, far more secure)
+        return new BCryptPasswordEncoder(12);
     }
 
     @Bean
