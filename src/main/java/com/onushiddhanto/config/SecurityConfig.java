@@ -72,11 +72,13 @@ public class SecurityConfig {
                                 .hasAnyRole("ADMIN", "PROBLEM_SETTER")
 
                         // ── Submissions (any authenticated user) ──────────────
-                        .requestMatchers(HttpMethod.POST, "/api/submissions")
+                        .requestMatchers(HttpMethod.POST, "/api/submissions/**")
+                                .hasAnyRole("ADMIN", "PROBLEM_SETTER", "STUDENT")
+                        .requestMatchers(HttpMethod.GET, "/api/submissions/**")
                                 .hasAnyRole("ADMIN", "PROBLEM_SETTER", "STUDENT")
 
-                        // ── Contest management (ADMIN creates, all can view) ──
-                        .requestMatchers(HttpMethod.POST, "/api/contests")
+                        // ── Contest management (ADMIN only for write ops) ──────
+                        .requestMatchers(HttpMethod.POST, "/api/contests/**")
                                 .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/contests/**")
                                 .hasRole("ADMIN")

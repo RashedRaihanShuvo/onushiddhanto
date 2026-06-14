@@ -106,6 +106,14 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
     }
 
+    // ── 409 Contest Not Live ──────────────────────────────────────────────────
+
+    @ExceptionHandler(ContestNotLiveException.class)
+    public ResponseEntity<ApiErrorResponse> handleContestNotLive(
+            ContestNotLiveException ex, HttpServletRequest request) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(), request);
+    }
+
     // ── 404 Not Found ─────────────────────────────────────────────────────────
 
     @ExceptionHandler(ResourceNotFoundException.class)
