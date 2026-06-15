@@ -27,6 +27,14 @@ export function getRatingInfo(rating: number): RatingInfo {
   return { tier: 'মাস্টার', color: 'text-red-600', bgColor: 'bg-red-100', borderColor: 'border-red-500', hex: '#DC2626' };
 }
 
+export function getRatingColor(rating: number): string {
+  return getRatingInfo(rating).hex;
+}
+
+export function getRatingLabel(rating: number): RatingTier {
+  return getRatingInfo(rating).tier;
+}
+
 export function getDifficultyInfo(difficulty: number): { label: string; color: string } {
   if (difficulty < 1200) return { label: 'সহজ', color: 'text-green-600' };
   if (difficulty < 1600) return { label: 'মধ্যম', color: 'text-yellow-600' };

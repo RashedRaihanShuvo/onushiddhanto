@@ -11,6 +11,22 @@ export function useDashboard() {
   });
 }
 
+export function useRatingHistory() {
+  return useQuery({
+    queryKey: ['dashboard-improvement'],
+    queryFn: () => dashboardApi.getImprovement(),
+    staleTime: 1000 * 60 * 5,
+  });
+}
+
+export function useWeakTopics() {
+  return useQuery({
+    queryKey: ['dashboard-weak-topics'],
+    queryFn: () => dashboardApi.getWeakTopics(),
+    staleTime: 1000 * 60 * 5,
+  });
+}
+
 export function useLeaderboard(page = 0) {
   return useQuery({
     queryKey: ['leaderboard', page],
