@@ -25,13 +25,18 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Admin-only
+  // Admin area — ADMIN sees everything, PROBLEM_SETTER only /admin/problems
   if (pathname.startsWith(ADMIN_PREFIX)) {
     if (!isLoggedIn) {
       return NextResponse.redirect(new URL('/login', request.url));
     }
-    if (userRole !== 'ADMIN') {
+    const isAdmin = userRole === 'ADMIN';
+    const isProblemSetter = userRole === 'PROBLEM_SETTER';
+    if (!isAdmin && !isProblemSetter) {
       return NextResponse.redirect(new URL('/dashboard', request.url));
+    }
+    if (isProblemSetter && !pathname.startsWith('/admin/problems')) {
+      return NextResponse.redirect(new URL('/admin/problems', request.url));
     }
   }
 
