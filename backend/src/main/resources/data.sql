@@ -37,13 +37,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem ML-1 (EASY, 1000)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('10000000-0000-0000-0000-000000000001',
         'ধারার পরবর্তী সংখ্যা',
         '২, ৪, ৮, ১৬, __ — পরবর্তী সংখ্যাটি কত?',
         'প্রতিটি সংখ্যা আগেরটির দ্বিগুণ। সুতরাং ১৬ × ২ = ৩২।',
         'MATHEMATICAL_LOGIC', 'EASY', 'MCQ', 1000,
-        'B', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'B', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -57,13 +57,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem ML-2 (MEDIUM, 1300)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('10000000-0000-0000-0000-000000000002',
         'ফিবোনাচি ধারা',
         '১, ১, ২, ৩, ৫, ৮, ১৩, __ — পরবর্তী সংখ্যাটি কত?',
         'ফিবোনাচি ধারায় প্রতিটি সংখ্যা তার আগের দুটি সংখ্যার যোগফল। ৮ + ১৩ = ২১।',
         'MATHEMATICAL_LOGIC', 'MEDIUM', 'MCQ', 1300,
-        'C', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'C', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -77,13 +77,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem ML-3 (HARD, 1600)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('10000000-0000-0000-0000-000000000003',
         'বীজগাণিতিক ধারার যোগফল',
         '১ + ২ + ৩ + … + ১০০ = ?',
         'গাউসের সূত্র: n(n+1)/2 = 100 × 101 / 2 = ৫০৫০।',
         'MATHEMATICAL_LOGIC', 'HARD', 'MCQ', 1600,
-        'D', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'D', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -101,13 +101,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem GA-1 (EASY, 1000)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('20000000-0000-0000-0000-000000000001',
         'ত্রিভুজের কোণের যোগফল',
         'একটি ত্রিভুজের তিনটি কোণের যোগফল কত ডিগ্রি?',
         'যেকোনো ত্রিভুজের অন্তঃকোণগুলির যোগফল সর্বদা ১৮০°।',
         'GEOMETRIC_ANALYSIS', 'EASY', 'MCQ', 1000,
-        'B', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'B', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -121,13 +121,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem GA-2 (MEDIUM, 1300)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('20000000-0000-0000-0000-000000000002',
         'বৃত্তের ক্ষেত্রফল',
         'একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে তার ক্ষেত্রফল কত? (π = ২২/৭)',
         'ক্ষেত্রফল = πr² = (22/7) × 7² = (22/7) × 49 = 22 × 7 = ১৫৪ বর্গ সেমি।',
         'GEOMETRIC_ANALYSIS', 'MEDIUM', 'MCQ', 1300,
-        'A', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'A', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -141,13 +141,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem GA-3 (HARD, 1600)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('20000000-0000-0000-0000-000000000003',
         'পিথাগোরাসের উপপাদ্য',
         'একটি সমকোণী ত্রিভুজের দুটি সমকোণ-সংলগ্ন বাহু যথাক্রমে ৬ সেমি ও ৮ সেমি। অতিভুজের দৈর্ঘ্য কত?',
         'পিথাগোরাসের সূত্র: c² = a² + b² = 36 + 64 = 100, তাই c = ১০ সেমি।',
         'GEOMETRIC_ANALYSIS', 'HARD', 'MCQ', 1600,
-        'C', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'C', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -165,7 +165,7 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem AT-1 (EASY, 1000)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('30000000-0000-0000-0000-000000000001',
         'লুপ গণনা',
         'নিচের লুপটি কতবার চলবে?
@@ -173,7 +173,7 @@ for i = 1 to 5:
     print(i)',
         'লুপটি i = 1, 2, 3, 4, 5 — মোট ৫ বার চলবে।',
         'ALGORITHMIC_THINKING', 'EASY', 'MCQ', 1000,
-        'A', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'A', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -187,13 +187,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem AT-2 (MEDIUM, 1300)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('30000000-0000-0000-0000-000000000002',
         'প্যাটার্ন অনুসন্ধান',
         '৩×৩ গ্রিডে ১ থেকে ৯ পর্যন্ত সংখ্যা এমনভাবে সাজানো যে প্রতিটি সারি, কলাম ও কর্ণের যোগফল সমান। এই যোগফল কত?',
         'যাদু বর্গে: মোট = 1+2+…+9 = 45; ৩টি সারি আছে, তাই প্রতিটি সারির যোগফল = 45 ÷ 3 = ১৫।',
         'ALGORITHMIC_THINKING', 'MEDIUM', 'MCQ', 1300,
-        'B', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'B', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -207,13 +207,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem AT-3 (HARD, 1600)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('30000000-0000-0000-0000-000000000003',
         'পুনরাবৃত্তিমূলক অ্যালগরিদম',
         'f(n) = f(n-1) + f(n-2), f(1)=1, f(2)=1। f(7) = ?',
         'f(3)=2, f(4)=3, f(5)=5, f(6)=8, f(7) = f(6)+f(5) = 8+5 = ১৩।',
         'ALGORITHMIC_THINKING', 'HARD', 'MCQ', 1600,
-        'D', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'D', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -231,13 +231,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem DI-1 (EASY, 1000)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('40000000-0000-0000-0000-000000000001',
         'গড় নির্ণয়',
         '৫ জন শিক্ষার্থীর প্রাপ্ত নম্বর: ৭০, ৮০, ৯০, ৬০, ১০০। তাদের গড় নম্বর কত?',
         'গড় = মোট ÷ সংখ্যা = (70+80+90+60+100) ÷ 5 = 400 ÷ 5 = ৮০।',
         'DATA_INTERPRETATION', 'EASY', 'MCQ', 1000,
-        'C', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'C', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -251,13 +251,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem DI-2 (MEDIUM, 1300)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('40000000-0000-0000-0000-000000000002',
         'বার চার্ট বিশ্লেষণ',
         'একটি বার চার্টে সোমবার ৫০, মঙ্গলবার ৭০, বুধবার ৪০, বৃহস্পতিবার ৯০ এবং শুক্রবার ৬০ জন ব্যবহারকারী ছিলেন। কোন দিনটিতে সবচেয়ে বেশি ব্যবহারকারী ছিলেন?',
         'বৃহস্পতিবার ৯০ জন — যা সর্বোচ্চ।',
         'DATA_INTERPRETATION', 'MEDIUM', 'MCQ', 1300,
-        'D', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'D', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -271,13 +271,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem DI-3 (HARD, 1600)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('40000000-0000-0000-0000-000000000003',
         'শতকরা পরিবর্তন',
         'একটি দোকানে গত মাসে ২০০ টি পণ্য বিক্রি হয়েছিল। এই মাসে ২৫০ টি বিক্রি হয়েছে। বিক্রয় কত শতাংশ বৃদ্ধি পেয়েছে?',
         'বৃদ্ধি = (250-200)/200 × 100 = 50/200 × 100 = ২৫%।',
         'DATA_INTERPRETATION', 'HARD', 'MCQ', 1600,
-        'B', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'B', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -295,13 +295,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem MA-1 (EASY, 1000)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('50000000-0000-0000-0000-000000000001',
         'দিক নির্ধারণ',
         'রাহেল উত্তর দিকে ৫ কিমি হেঁটে, তারপর পূর্ব দিকে ৩ কিমি হাঁটলেন। এখন তিনি শুরুর স্থান থেকে কোন দিকে আছেন?',
         'উত্তরে ৫ কিমি, তারপর পূর্বে ৩ কিমি — অর্থাৎ শুরুর স্থান থেকে উত্তর-পূর্ব দিকে।',
         'MENTAL_ABILITY', 'EASY', 'MCQ', 1000,
-        'C', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'C', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
@@ -315,13 +315,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem MA-2 (MEDIUM, 1300)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('50000000-0000-0000-0000-000000000002',
         'আত্মীয়তার সম্পর্ক',
         'রিমার বাবার একমাত্র ভাইয়ের মেয়ে রিমার কী হয়?',
         'রিমার বাবার ভাই = রিমার চাচা। চাচার মেয়ে = রিমার চাচাতো বোন।',
         'MENTAL_ABILITY', 'MEDIUM', 'MCQ', 1300,
-        'A', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'A', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 
@@ -336,13 +336,13 @@ ON CONFLICT (id) DO NOTHING;
 -- Problem MA-3 (HARD, 1600)
 INSERT INTO problems (id, title_bangla, question_bangla, explanation_bangla,
                       category, difficulty, problem_type, difficulty_rating,
-                      correct_answer, created_by_id, active, created_at, updated_at)
+                      correct_answer, status, created_by_id, active, created_at, updated_at)
 VALUES ('50000000-0000-0000-0000-000000000003',
         'ভেন ডায়াগ্রাম',
         '৬০ জন শিক্ষার্থীর মধ্যে ৩৫ জন গণিত, ৩০ জন বিজ্ঞান পছন্দ করে এবং ১০ জন উভয়ই পছন্দ করে। শুধুমাত্র গণিত অথবা শুধুমাত্র বিজ্ঞান পছন্দ করে এমন শিক্ষার্থী কতজন?',
         'শুধু গণিত = 35-10 = 25; শুধু বিজ্ঞান = 30-10 = 20; মোট = 25+20 = ৪৫ জন।',
         'MENTAL_ABILITY', 'HARD', 'MCQ', 1600,
-        'D', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
+        'D', 'PUBLISHED', '00000000-0000-0000-0000-000000000002', TRUE, NOW(), NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO problem_options (id, problem_id, option_key, option_text_bangla, is_correct, created_at, updated_at)
