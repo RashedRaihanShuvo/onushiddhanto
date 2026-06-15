@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff, ChevronDown } from 'lucide-react';
@@ -28,6 +29,7 @@ export default function RegisterPage() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [toast, setToast] = useState<ToastData | null>(null);
   const { registerAsync, isRegistering } = useAuth();
+  const router = useRouter();
 
   const {
     register,
@@ -39,6 +41,7 @@ export default function RegisterPage() {
     try {
       const { confirmPassword, ...payload } = data;
       await registerAsync(payload);
+      router.push('/dashboard');
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||

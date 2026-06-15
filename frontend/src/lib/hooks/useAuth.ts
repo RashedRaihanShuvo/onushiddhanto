@@ -22,18 +22,18 @@ export function useAuth() {
   const queryClient = useQueryClient();
 
   const loginMutation = useMutation({
-    mutationFn: (data: LoginRequest) => authApi.login(data),
-    onSuccess: (res) => {
+    mutationFn: async (data: LoginRequest) => {
+      const res = await authApi.login(data);
       setAuth(responseToUser(res), res.accessToken, res.refreshToken);
-      router.push('/dashboard');
+      return res;
     },
   });
 
   const registerMutation = useMutation({
-    mutationFn: (data: RegisterRequest) => authApi.register(data),
-    onSuccess: (res) => {
+    mutationFn: async (data: RegisterRequest) => {
+      const res = await authApi.register(data);
       setAuth(responseToUser(res), res.accessToken, res.refreshToken);
-      router.push('/dashboard');
+      return res;
     },
   });
 
