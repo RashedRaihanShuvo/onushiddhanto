@@ -1,13 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useContestLeaderboard } from '@/lib/hooks/useContest';
 import { useAuthStore } from '@/lib/store/auth.store';
 import { toBengaliNumber } from '@/lib/utils/format';
 import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
 
 interface Props {
-  contestId: number;
+  contestId: string;
   enabled?: boolean;
 }
 
@@ -19,7 +18,9 @@ export function Leaderboard({ contestId, enabled = true }: Props) {
 
   if (isLoading) return <LoadingSpinner size="sm" text="লিডারবোর্ড লোড হচ্ছে..." />;
 
-  if (!data?.length) {
+  const entries = data?.entries ?? [];
+
+  if (!entries.length) {
     return (
       <p className="py-8 text-center text-sm text-gray-400 font-bengali">
         এখনো কোনো সমাধান জমা পড়েনি।
@@ -39,13 +40,13 @@ export function Leaderboard({ contestId, enabled = true }: Props) {
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-50">
-          {data.map((entry) => {
-            const isMe = me?.username === entry.username;
+          {entries.map((entry) => {
+            const isMe = me?.name === entry.studentName;
             const trophy = entry.rank <= 3 ? TROPHIES[entry.rank - 1] : null;
 
             return (
               <tr
-                key={entry.userId}
+                key={entry.studentId}
                 className={`transition-colors ${isMe ? 'bg-primary-50' : 'hover:bg-gray-50'}`}
               >
                 <td className="py-2 pr-2">
@@ -58,23 +59,22 @@ export function Leaderboard({ contestId, enabled = true }: Props) {
                   )}
                 </td>
                 <td className="py-2 pr-2 max-w-[140px]">
-                  <Link
-                    href={`/profile/${entry.username}`}
-                    className={`font-medium truncate block hover:text-primary-700 ${
+                  <span
+                    className={`font-medium truncate block ${
                       isMe ? 'text-primary-700' : 'text-gray-800'
                     }`}
                   >
-                    {entry.name}
+                    {entry.studentName}
                     {isMe && (
                       <span className="ml-1 text-xs text-primary-400 font-normal">(আমি)</span>
                     )}
-                  </Link>
+                  </span>
                 </td>
                 <td className="py-2 pr-2 text-right font-bold text-gray-700">
-                  {toBengaliNumber(Math.round(entry.score))}
+                  {toBengaliNumber(entry.totalScore)}
                 </td>
                 <td className="py-2 text-right text-gray-500">
-                  {toBengaliNumber(entry.solvedCount)}
+                  {toBengaliNumber(entry.solveCount)}
                 </td>
               </tr>
             );

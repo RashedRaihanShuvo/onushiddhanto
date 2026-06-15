@@ -7,7 +7,7 @@ import { ContestForm } from '@/components/admin/ContestForm';
 import { useAdminContest, useUpdateContest } from '@/lib/hooks/useAdmin';
 import { adminContestApi } from '@/lib/api/admin.api';
 import type { ContestFormValues } from '@/lib/validators/admin.schema';
-import type { ContestProblem } from '@/lib/types/contest.types';
+import type { ProblemSummary } from '@/lib/types/problem.types';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -15,29 +15,28 @@ interface Props {
 
 export default function EditContestPage({ params }: Props) {
   const { id } = use(params);
-  const contestId = Number(id);
   const router = useRouter();
 
-  const { data: contest, isLoading } = useAdminContest(isNaN(contestId) ? null : contestId);
-  const updateMutation = useUpdateContest(contestId);
+  const { data: contest, isLoading } = useAdminContest(id || null);
+  const updateMutation = useUpdateContest(id);
 
-  const handleSubmit = async (data: ContestFormValues, problems: ContestProblem[]) => {
-    // 1. Update contest details
+  const handleSubmit = async (data: ContestFormValues, problems: ProblemSummary[]) => {
     await updateMutation.mutateAsync({
       title: data.title,
-      description: data.description,
+      descriptionBangla: data.descriptionBangla || undefined,
       startTime: new Date(data.startTime).toISOString(),
-      durationMinutes: data.durationMinutes,
+      endTime: new Date(data.endTime).toISOString(),
     });
 
-    // 2. Add new problems that aren't already in the contest
-    const existingIds = new Set((contest?.problems ?? []).map((p) => p.id));
+    const existingProblemIds = new Set(
+      (contest?.problems ?? []).map((p) => p.problemId),
+    );
     for (const problem of problems) {
-      if (!existingIds.has(problem.id)) {
+      if (!existingProblemIds.has(problem.id)) {
         try {
-          await adminContestApi.addProblem(contestId, problem.id);
+          await adminContestApi.addProblem(id, problem.id);
         } catch {
-          // Best effort
+          // best effort
         }
       }
     }

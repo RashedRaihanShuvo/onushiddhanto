@@ -1,5 +1,5 @@
 import { apiClient } from './axios';
-import type { Problem, ProblemFilter, ProblemListResponse } from '@/lib/types/problem.types';
+import type { Problem, ProblemSummary, ProblemFilter, ProblemListResponse } from '@/lib/types/problem.types';
 
 export const problemApi = {
   getAll: (filter: ProblemFilter = {}) => {
@@ -10,9 +10,9 @@ export const problemApi = {
     return apiClient.get<ProblemListResponse>(`/problems?${params}`).then((r) => r.data);
   },
 
-  getById: (id: number) =>
+  getById: (id: string) =>
     apiClient.get<Problem>(`/problems/${id}`).then((r) => r.data),
 
   getRecommended: () =>
-    apiClient.get<Problem[]>('/problems/recommended').then((r) => r.data),
+    apiClient.get<ProblemSummary[]>('/problems/recommended').then((r) => r.data),
 };

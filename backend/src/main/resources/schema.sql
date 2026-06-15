@@ -18,19 +18,25 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 --  users
 -- =============================================================
 CREATE TABLE IF NOT EXISTS users (
-    id              UUID        NOT NULL DEFAULT gen_random_uuid(),
-    name            VARCHAR(120) NOT NULL,
-    email           VARCHAR(180) NOT NULL,
-    password_hash   TEXT        NOT NULL,
-    role            VARCHAR(30)  NOT NULL,
-    overall_rating  INTEGER     NOT NULL DEFAULT 1200,
-    enabled         BOOLEAN     NOT NULL DEFAULT TRUE,
-    created_at      TIMESTAMPTZ NOT NULL,
-    updated_at      TIMESTAMPTZ NOT NULL,
+    id                     UUID         NOT NULL DEFAULT gen_random_uuid(),
+    name                   VARCHAR(120) NOT NULL,
+    username               VARCHAR(50)  NOT NULL,
+    email                  VARCHAR(180) NOT NULL,
+    password_hash          TEXT         NOT NULL,
+    role                   VARCHAR(30)  NOT NULL,
+    grade                  VARCHAR(100),
+    institution            VARCHAR(200),
+    overall_rating         INTEGER      NOT NULL DEFAULT 1200,
+    enabled                BOOLEAN      NOT NULL DEFAULT TRUE,
+    failed_login_attempts  INTEGER      NOT NULL DEFAULT 0,
+    account_locked_until   TIMESTAMPTZ,
+    created_at             TIMESTAMPTZ  NOT NULL,
+    updated_at             TIMESTAMPTZ  NOT NULL,
 
     CONSTRAINT pk_users PRIMARY KEY (id),
-    CONSTRAINT uq_users_email UNIQUE (email),
-    CONSTRAINT chk_users_role CHECK (role IN ('ADMIN', 'PROBLEM_SETTER', 'STUDENT')),
+    CONSTRAINT uq_users_email    UNIQUE (email),
+    CONSTRAINT uq_users_username UNIQUE (username),
+    CONSTRAINT chk_users_role   CHECK (role IN ('ADMIN', 'PROBLEM_SETTER', 'STUDENT')),
     CONSTRAINT chk_users_rating CHECK (overall_rating >= 0)
 );
 
@@ -71,6 +77,7 @@ CREATE TABLE IF NOT EXISTS problems (
     problem_type        VARCHAR(20)  NOT NULL,
     difficulty_rating   INTEGER     NOT NULL,
     correct_answer      VARCHAR(500) NOT NULL,
+    status              VARCHAR(20)  NOT NULL DEFAULT 'PUBLISHED',
     created_by_id       UUID        NOT NULL,
     active              BOOLEAN     NOT NULL DEFAULT TRUE,
     created_at          TIMESTAMPTZ NOT NULL,
@@ -85,8 +92,9 @@ CREATE TABLE IF NOT EXISTS problems (
     CONSTRAINT chk_problems_difficulty CHECK (difficulty IN (
         'BEGINNER', 'EASY', 'MEDIUM', 'HARD', 'EXPERT'
     )),
-    CONSTRAINT chk_problems_type CHECK (problem_type IN ('MCQ', 'SHORT_ANSWER')),
-    CONSTRAINT chk_problems_rating CHECK (difficulty_rating BETWEEN 800 AND 3500)
+    CONSTRAINT chk_problems_type   CHECK (problem_type IN ('MCQ', 'SHORT_ANSWER')),
+    CONSTRAINT chk_problems_rating CHECK (difficulty_rating BETWEEN 800 AND 3500),
+    CONSTRAINT chk_problems_status CHECK (status IN ('DRAFT', 'PUBLISHED'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_problems_category            ON problems (category);

@@ -21,7 +21,7 @@ export function useContests(page = 0) {
   });
 }
 
-export function useContest(id: number) {
+export function useContest(id: string) {
   return useQuery({
     queryKey: ['contest', id],
     queryFn: () => contestApi.getById(id),
@@ -29,7 +29,7 @@ export function useContest(id: number) {
   });
 }
 
-export function useContestProblems(id: number, enabled = true) {
+export function useContestProblems(id: string, enabled = true) {
   return useQuery({
     queryKey: ['contest-problems', id],
     queryFn: () => contestApi.getProblems(id),
@@ -38,7 +38,7 @@ export function useContestProblems(id: number, enabled = true) {
   });
 }
 
-export function useContestLeaderboard(id: number, enabled = true) {
+export function useContestLeaderboard(id: string, enabled = true) {
   return useQuery({
     queryKey: ['contest-leaderboard', id],
     queryFn: () => contestApi.getLeaderboard(id),
@@ -50,14 +50,14 @@ export function useContestLeaderboard(id: number, enabled = true) {
 export function useRegisterContest() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => contestApi.register(id),
+    mutationFn: (id: string) => contestApi.register(id),
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['contest', id] });
     },
   });
 }
 
-export function useContestSubmit(contestId: number) {
+export function useContestSubmit(contestId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: SubmissionRequest) => submissionApi.submitContest(contestId, data),

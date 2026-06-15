@@ -15,12 +15,12 @@ interface Props {
 export function VerdictDisplay({ result, problem, onNext, onRetry }: Props) {
   const isCorrect = result.verdict === 'CORRECT';
 
-  const correctOption = result.correctOptionId != null
-    ? problem.options?.find((o) => o.id === result.correctOptionId)
+  const correctOption = result.correctAnswer
+    ? problem.options?.find((o) => o.optionKey === result.correctAnswer)
     : undefined;
 
-  const timeText = result.timeTaken != null
-    ? `${toBengaliNumber(Math.round(result.timeTaken * 10) / 10)} সেকেন্ডে সমাধান`
+  const timeText = result.timeTakenSeconds != null
+    ? `${toBengaliNumber(result.timeTakenSeconds)} সেকেন্ডে সমাধান`
     : null;
 
   return (
@@ -51,19 +51,28 @@ export function VerdictDisplay({ result, problem, onNext, onRetry }: Props) {
         </div>
       </div>
 
-      {/* Correct answer (only shown on wrong) */}
-      {!isCorrect && correctOption && (
+      {/* Correct answer (shown on wrong for MCQ) */}
+      {!isCorrect && (
         <div className="rounded-lg border border-green-200 bg-white px-4 py-3">
           <p className="text-xs font-semibold text-green-600 font-bengali mb-1">সঠিক উত্তর ছিল:</p>
-          <p className="text-sm text-green-800 font-bengali">{correctOption.text}</p>
+          <p className="text-sm text-green-800 font-bengali">
+            {correctOption ? correctOption.optionTextBangla : result.correctAnswer}
+          </p>
         </div>
       )}
 
       {/* Explanation */}
-      {result.explanation && (
+      {result.explanationBangla && (
         <div className={`text-sm font-bengali leading-relaxed ${isCorrect ? 'text-green-800' : 'text-red-800'}`}>
           <p className="text-xs font-semibold opacity-60 mb-1">ব্যাখ্যা:</p>
-          <p>{result.explanation}</p>
+          <p>{result.explanationBangla}</p>
+        </div>
+      )}
+
+      {/* Rating delta */}
+      {result.ratingUpdate && (
+        <div className="text-xs font-bengali text-gray-600">
+          রেটিং পরিবর্তন: {result.ratingUpdate.ratingDelta >= 0 ? '+' : ''}{result.ratingUpdate.ratingDelta}
         </div>
       )}
 

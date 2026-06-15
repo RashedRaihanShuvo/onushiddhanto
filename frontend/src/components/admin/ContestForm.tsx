@@ -7,12 +7,12 @@ import { useRouter } from 'next/navigation';
 import { contestSchema, type ContestFormValues } from '@/lib/validators/admin.schema';
 import { ContestProblemManager } from './ContestProblemManager';
 import { Toast, type ToastData } from '@/components/shared/Toast';
-import type { Contest } from '@/lib/types/contest.types';
-import type { ContestProblem } from '@/lib/types/contest.types';
+import type { ContestDetail } from '@/lib/types/contest.types';
+import type { ProblemSummary } from '@/lib/types/problem.types';
 
 interface ContestFormProps {
-  contest?: Contest;
-  onSubmit: (data: ContestFormValues, problems: ContestProblem[]) => Promise<void>;
+  contest?: ContestDetail;
+  onSubmit: (data: ContestFormValues, problems: ProblemSummary[]) => Promise<void>;
   isSubmitting: boolean;
   mode: 'create' | 'edit';
 }
@@ -26,7 +26,6 @@ function SpinnerIcon() {
   );
 }
 
-// Format ISO date string to datetime-local input value
 function toDatetimeLocal(iso: string): string {
   if (!iso) return '';
   try {
@@ -38,19 +37,10 @@ function toDatetimeLocal(iso: string): string {
   }
 }
 
-// Compute duration in minutes from startTime + endTime
-function calcDuration(start: string, end: string): number {
-  try {
-    return Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60_000);
-  } catch {
-    return 60;
-  }
-}
-
 export function ContestForm({ contest, onSubmit, isSubmitting, mode }: ContestFormProps) {
   const router = useRouter();
   const [toast, setToast] = useState<ToastData | null>(null);
-  const [problems, setProblems] = useState<ContestProblem[]>(contest?.problems ?? []);
+  const [problems, setProblems] = useState<ProblemSummary[]>([]);
 
   const {
     register,
@@ -60,16 +50,12 @@ export function ContestForm({ contest, onSubmit, isSubmitting, mode }: ContestFo
     resolver: zodResolver(contestSchema),
     defaultValues: {
       title: contest?.title ?? '',
-      description: contest?.description ?? '',
+      descriptionBangla: contest?.descriptionBangla ?? '',
       startTime: toDatetimeLocal(contest?.startTime ?? ''),
-      durationMinutes:
-        contest?.startTime && contest?.endTime
-          ? calcDuration(contest.startTime, contest.endTime)
-          : 60,
+      endTime: toDatetimeLocal(contest?.endTime ?? ''),
     },
   });
 
-  // Unsaved changes warning
   useEffect(() => {
     const dirty = isDirty || problems.length > 0;
     if (!dirty) return;
@@ -121,20 +107,17 @@ export function ContestForm({ contest, onSubmit, isSubmitting, mode }: ContestFo
         {/* বিবরণ */}
         <div>
           <label className="block mb-1.5 text-sm font-medium text-gray-700 font-bengali">
-            বিবরণ <span className="text-red-500">*</span>
+            বিবরণ
           </label>
           <textarea
-            {...register('description')}
+            {...register('descriptionBangla')}
             rows={4}
-            className={`${inputClass(!!errors.description)} resize-y`}
+            className={`${inputClass(false)} resize-y`}
             placeholder="প্রতিযোগিতার বিবরণ লিখুন"
           />
-          {errors.description && (
-            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.description.message}</p>
-          )}
         </div>
 
-        {/* শুরুর তারিখ + সময়কাল */}
+        {/* শুরু ও শেষের সময় */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block mb-1.5 text-sm font-medium text-gray-700 font-bengali">
@@ -152,21 +135,15 @@ export function ContestForm({ contest, onSubmit, isSubmitting, mode }: ContestFo
 
           <div>
             <label className="block mb-1.5 text-sm font-medium text-gray-700 font-bengali">
-              সময়কাল (মিনিট) <span className="text-red-500">*</span>
+              শেষের তারিখ ও সময় <span className="text-red-500">*</span>
             </label>
             <input
-              type="number"
-              {...register('durationMinutes', { valueAsNumber: true })}
-              min={15}
-              max={600}
-              step={5}
-              className={inputClass(!!errors.durationMinutes)}
-              placeholder="যেমন: ১২০"
+              type="datetime-local"
+              {...register('endTime')}
+              className={inputClass(!!errors.endTime)}
             />
-            {errors.durationMinutes && (
-              <p className="mt-1.5 text-xs text-red-600 font-bengali">
-                {errors.durationMinutes.message}
-              </p>
+            {errors.endTime && (
+              <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.endTime.message}</p>
             )}
           </div>
         </div>

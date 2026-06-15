@@ -11,7 +11,6 @@ import { Leaderboard } from '@/components/contest/Leaderboard';
 import { ProblemPanel } from '@/components/contest/ProblemPanel';
 import { formatDateTime, formatDuration, formatCountdown, toBengaliNumber } from '@/lib/utils/format';
 
-// Countdown to contest start (for SCHEDULED contests)
 function StartCountdown({ startTime }: { startTime: string }) {
   const [seconds, setSeconds] = useState(() =>
     Math.max(0, Math.floor((new Date(startTime).getTime() - Date.now()) / 1000))
@@ -64,7 +63,7 @@ function StatBox({
 type MobileTab = 'problems' | 'leaderboard';
 
 export default function ContestDetailPage({ params }: { params: { id: string } }) {
-  const id = parseInt(params.id, 10);
+  const id = params.id;
   const { data: contest, isLoading } = useContest(id);
   const registerMutation = useRegisterContest();
   const setActiveContest = useContestStore((s) => s.setActiveContest);
@@ -133,7 +132,9 @@ export default function ContestDetailPage({ params }: { params: { id: string } }
               {isScheduled ? 'আসন্ন' : 'সমাপ্ত'}
             </span>
           </div>
-          <p className="text-sm text-gray-600 font-bengali mb-6">{contest.description}</p>
+          {contest.descriptionBangla && (
+            <p className="text-sm text-gray-600 font-bengali mb-6">{contest.descriptionBangla}</p>
+          )}
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 mb-6">
             <StatBox
@@ -149,7 +150,7 @@ export default function ContestDetailPage({ params }: { params: { id: string } }
             <StatBox
               icon={<Users className="h-4 w-4" />}
               label="অংশগ্রহণকারী"
-              value={`${toBengaliNumber(contest.registrationCount)} জন`}
+              value={`${toBengaliNumber(contest.totalRegistered)} জন`}
             />
           </div>
 

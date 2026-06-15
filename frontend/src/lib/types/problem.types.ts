@@ -6,8 +6,16 @@ export type ProblemCategory =
   | 'MENTAL_ABILITY';
 
 export type ProblemType = 'MCQ' | 'SHORT_ANSWER';
-export type DifficultyLabel = 'সহজ' | 'মধ্যম' | 'কঠিন' | 'অতি কঠিন';
+export type Difficulty = 'BEGINNER' | 'EASY' | 'MEDIUM' | 'HARD' | 'EXPERT';
 export type ProblemStatus = 'DRAFT' | 'PUBLISHED';
+
+export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
+  BEGINNER: 'শিক্ষার্থী',
+  EASY: 'সহজ',
+  MEDIUM: 'মধ্যম',
+  HARD: 'কঠিন',
+  EXPERT: 'অতি কঠিন',
+};
 
 export const CATEGORY_LABELS: Record<ProblemCategory, string> = {
   MATHEMATICAL_LOGIC: 'গাণিতিক যুক্তি',
@@ -25,29 +33,41 @@ export const CATEGORY_COLORS: Record<ProblemCategory, { bg: string; text: string
   MENTAL_ABILITY: { bg: 'bg-pink-100', text: 'text-pink-700' },
 };
 
+// Matches backend ProblemOptionResponse
 export interface ProblemOption {
-  id: number;
-  text: string;
+  optionKey: string;      // "A" | "B" | "C" | "D"
+  optionTextBangla: string;
 }
 
+// Matches backend ProblemResponse (student view from GET /api/problems/{id})
 export interface Problem {
-  id: number;
-  title: string;
-  statement: string;
-  type: ProblemType;
-  difficulty: number;
-  difficultyLabel: DifficultyLabel;
-  category: string;
-  tags: string[];
-  status: ProblemStatus;
+  id: string;             // UUID
+  titleBangla: string;
+  questionBangla: string;
+  explanationBangla?: string;
+  category: ProblemCategory;
+  difficulty: Difficulty;
+  problemType: ProblemType;
+  difficultyRating: number;
   options?: ProblemOption[];
-  solveCount: number;
-  attemptCount: number;
-  isSolved?: boolean;
+  solved: boolean;
+  createdAt: string;
+}
+
+// Matches backend ProblemSummaryResponse (list view)
+export interface ProblemSummary {
+  id: string;             // UUID
+  titleBangla: string;
+  category: ProblemCategory;
+  difficulty: Difficulty;
+  problemType: ProblemType;
+  difficultyRating: number;
+  status: ProblemStatus;
+  solved: boolean;
 }
 
 export interface ProblemListResponse {
-  content: Problem[];
+  content: ProblemSummary[];
   totalElements: number;
   totalPages: number;
   number: number;
@@ -59,7 +79,7 @@ export interface ProblemFilter {
   difficulty?: string;
   type?: ProblemType;
   search?: string;
-  status?: 'SOLVED' | 'UNSOLVED';
+  status?: ProblemStatus;
   page?: number;
   size?: number;
 }

@@ -4,7 +4,17 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { authApi } from '@/lib/api/auth.api';
 import { useAuthStore } from '@/lib/store/auth.store';
-import type { LoginRequest, RegisterRequest } from '@/lib/types/auth.types';
+import type { LoginRequest, RegisterRequest, AuthResponse, User } from '@/lib/types/auth.types';
+
+function responseToUser(res: AuthResponse): User {
+  return {
+    userId: res.userId,
+    name: res.name,
+    username: res.username,
+    email: res.email,
+    role: res.role,
+  };
+}
 
 export function useAuth() {
   const { user, isAuthenticated, setAuth, clearAuth } = useAuthStore();
@@ -14,7 +24,7 @@ export function useAuth() {
   const loginMutation = useMutation({
     mutationFn: (data: LoginRequest) => authApi.login(data),
     onSuccess: (res) => {
-      setAuth(res.user, res.accessToken, res.refreshToken);
+      setAuth(responseToUser(res), res.accessToken, res.refreshToken);
       router.push('/dashboard');
     },
   });
@@ -22,7 +32,7 @@ export function useAuth() {
   const registerMutation = useMutation({
     mutationFn: (data: RegisterRequest) => authApi.register(data),
     onSuccess: (res) => {
-      setAuth(res.user, res.accessToken, res.refreshToken);
+      setAuth(responseToUser(res), res.accessToken, res.refreshToken);
       router.push('/dashboard');
     },
   });

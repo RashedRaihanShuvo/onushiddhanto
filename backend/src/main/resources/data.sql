@@ -3,24 +3,24 @@
 --  Password for ALL seed accounts: Admin@123
 --  BCrypt hash (strength 10) — regenerate with:
 --    new BCryptPasswordEncoder(10).encode("Admin@123")
---  Hash used here: $2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.
+--  Hash used here: $2b$10$WzoR6R.G4lCQfNXnXzQBEOyUwNUB7gV2/8RqMkj6FecJRk44QqXzW
 -- =============================================================
 
 -- ── USERS ────────────────────────────────────────────────────
 
-INSERT INTO users (id, name, email, password_hash, role, overall_rating, enabled, created_at, updated_at)
+INSERT INTO users (id, name, email, password_hash, role, username, failed_login_attempts, overall_rating, enabled, created_at, updated_at)
 VALUES
     ('00000000-0000-0000-0000-000000000001',
      'প্ল্যাটফর্ম এডমিন',
      'admin@onushiddhanto.com',
-     '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
-     'ADMIN', 1200, TRUE, NOW(), NOW()),
+     '$2b$10$WzoR6R.G4lCQfNXnXzQBEOyUwNUB7gV2/8RqMkj6FecJRk44QqXzW',
+     'ADMIN', 'admin', 0, 1200, TRUE, NOW(), NOW()),
 
     ('00000000-0000-0000-0000-000000000002',
      'প্রশ্ন প্রণেতা',
      'setter@onushiddhanto.com',
-     '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
-     'PROBLEM_SETTER', 1200, TRUE, NOW(), NOW())
+     '$2b$10$WzoR6R.G4lCQfNXnXzQBEOyUwNUB7gV2/8RqMkj6FecJRk44QqXzW',
+     'PROBLEM_SETTER', 'setter', 0, 1200, TRUE, NOW(), NOW())
 
 ON CONFLICT (id) DO NOTHING;
 

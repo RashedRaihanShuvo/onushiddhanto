@@ -67,7 +67,7 @@ export default function DashboardPage() {
   const { data: ratingHistory, isLoading: isHistoryLoading } = useRatingHistory();
   const { data: weakTopicsData, isLoading: isWeakLoading } = useWeakTopics();
 
-  const ratingInfo = user ? getRatingInfo(user.rating) : null;
+  const ratingInfo = user ? getRatingInfo(user.overallRating ?? 0) : null;
   const stats = data?.stats;
 
   const categoryRadarData: CategoryRating[] = (data?.categoryStats ?? []).map((cs) => ({
@@ -112,7 +112,7 @@ export default function DashboardPage() {
         </h1>
         {ratingInfo && (
           <p className={`mt-1 text-sm font-semibold font-bengali ${ratingInfo.color}`}>
-            রেটিং: {toBengaliNumber(user?.rating ?? 0)} — {ratingInfo.tier}
+            রেটিং: {toBengaliNumber(user?.overallRating ?? 0)} — {ratingInfo.tier}
           </p>
         )}
       </div>
@@ -128,7 +128,7 @@ export default function DashboardPage() {
         />
         <StatsCard
           label="বর্তমান রেটিং"
-          value={stats?.currentRating ?? user?.rating ?? 0}
+          value={stats?.currentRating ?? user?.overallRating ?? 0}
           icon={TrendingUp}
           iconBg={ratingInfo?.bgColor ?? 'bg-gray-100'}
           iconColor={ratingInfo?.color ?? 'text-gray-500'}

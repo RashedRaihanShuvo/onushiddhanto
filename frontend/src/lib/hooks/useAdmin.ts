@@ -1,7 +1,13 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { adminProblemApi, adminContestApi, type AdminProblemFilter, type CreateProblemPayload, type CreateContestPayload } from '@/lib/api/admin.api';
+import {
+  adminProblemApi,
+  adminContestApi,
+  type AdminProblemFilter,
+  type CreateProblemPayload,
+  type CreateContestPayload,
+} from '@/lib/api/admin.api';
 
 // ─── Problem Hooks ──────────────────────────────────────────────────────────
 
@@ -12,7 +18,7 @@ export function useAdminProblems(filter: AdminProblemFilter = {}) {
   });
 }
 
-export function useAdminProblem(id: number | null) {
+export function useAdminProblem(id: string | null) {
   return useQuery({
     queryKey: ['admin', 'problem', id],
     queryFn: () => adminProblemApi.getById(id!),
@@ -38,7 +44,7 @@ export function useCreateProblem() {
   });
 }
 
-export function useUpdateProblem(id: number) {
+export function useUpdateProblem(id: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (data: Partial<CreateProblemPayload>) => adminProblemApi.update(id, data),
@@ -52,7 +58,7 @@ export function useUpdateProblem(id: number) {
 export function useDeleteProblem() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => adminProblemApi.delete(id),
+    mutationFn: (id: string) => adminProblemApi.delete(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'problems'] });
     },
@@ -62,7 +68,7 @@ export function useDeleteProblem() {
 export function usePublishProblem() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => adminProblemApi.publish(id),
+    mutationFn: (id: string) => adminProblemApi.publish(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'problems'] });
     },
@@ -78,7 +84,7 @@ export function useAdminContests(page = 0) {
   });
 }
 
-export function useAdminContest(id: number | null) {
+export function useAdminContest(id: string | null) {
   return useQuery({
     queryKey: ['admin', 'contest', id],
     queryFn: () => adminContestApi.getById(id!),
@@ -96,7 +102,7 @@ export function useCreateContest() {
   });
 }
 
-export function useUpdateContest(id: number) {
+export function useUpdateContest(id: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (data: Partial<CreateContestPayload>) => adminContestApi.update(id, data),
@@ -107,10 +113,10 @@ export function useUpdateContest(id: number) {
   });
 }
 
-export function useAddContestProblem(contestId: number) {
+export function useAddContestProblem(contestId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (problemId: number) => adminContestApi.addProblem(contestId, problemId),
+    mutationFn: (problemId: string) => adminContestApi.addProblem(contestId, problemId),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'contest', contestId] });
     },
@@ -120,7 +126,7 @@ export function useAddContestProblem(contestId: number) {
 export function useScheduleContest() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => adminContestApi.schedule(id),
+    mutationFn: (id: string) => adminContestApi.schedule(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'contests'] });
     },
@@ -130,7 +136,7 @@ export function useScheduleContest() {
 export function useCancelContest() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => adminContestApi.cancel(id),
+    mutationFn: (id: string) => adminContestApi.cancel(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['admin', 'contests'] });
     },

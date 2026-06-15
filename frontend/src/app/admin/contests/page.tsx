@@ -58,7 +58,7 @@ function TableSkeleton() {
 export default function AdminContestsPage() {
   const [page, setPage] = useState(0);
   const [toast, setToast] = useState<ToastData | null>(null);
-  const [confirmCancel, setConfirmCancel] = useState<number | null>(null);
+  const [confirmCancel, setConfirmCancel] = useState<string | null>(null);
 
   const { data, isLoading } = useAdminContests(page);
   const scheduleMutation = useScheduleContest();
@@ -66,7 +66,7 @@ export default function AdminContestsPage() {
 
   const totalPages = data?.totalPages ?? 1;
 
-  const handleSchedule = async (id: number) => {
+  const handleSchedule = async (id: string) => {
     try {
       await scheduleMutation.mutateAsync(id);
       setToast({ message: 'প্রতিযোগিতাটি সফলভাবে নির্ধারিত হয়েছে!', type: 'success' });
@@ -75,7 +75,7 @@ export default function AdminContestsPage() {
     }
   };
 
-  const handleCancel = async (id: number) => {
+  const handleCancel = async (id: string) => {
     try {
       await cancelMutation.mutateAsync(id);
       setConfirmCancel(null);
@@ -179,7 +179,7 @@ export default function AdminContestsPage() {
                       </td>
                       <td className="px-4 py-3.5 hidden md:table-cell">
                         <span className="text-xs text-gray-600 font-bengali">
-                          {toBengaliNumber(contest.problems?.length ?? 0)} টি
+                          {toBengaliNumber(contest.totalProblems ?? 0)} টি
                         </span>
                       </td>
                       <td className="px-4 py-3.5">

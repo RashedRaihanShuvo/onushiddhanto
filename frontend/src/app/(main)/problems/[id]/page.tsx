@@ -6,9 +6,8 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { useProblem, usePracticeSubmit, useRecommendedProblems } from '@/lib/hooks/useProblems';
 import { VerdictDisplay } from '@/components/problem/VerdictDisplay';
-import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
 import { toBengaliNumber } from '@/lib/utils/format';
-import { CATEGORY_LABELS, CATEGORY_COLORS } from '@/lib/types/problem.types';
+import { CATEGORY_LABELS, CATEGORY_COLORS, DIFFICULTY_LABELS } from '@/lib/types/problem.types';
 import type { SubmissionResult } from '@/lib/api/submission.api';
 import type { ProblemCategory } from '@/lib/types/problem.types';
 
@@ -19,24 +18,25 @@ const DIFF_BADGE: Record<string, string> = {
   মধ্যম: 'bg-amber-100 text-amber-700',
   কঠিন: 'bg-red-100 text-red-700',
   'অতি কঠিন': 'bg-red-200 text-red-800',
+  শিক্ষার্থী: 'bg-teal-100 text-teal-700',
 };
 
 function optionStyle(
-  optId: number,
-  selected: number | null,
+  optKey: string,
+  selected: string | null,
   result: SubmissionResult | null,
 ): string {
   if (!result) {
-    return selected === optId
+    return selected === optKey
       ? 'border-primary-700 bg-primary-50 text-primary-900'
       : 'border-gray-200 text-gray-700 hover:border-primary-300 hover:bg-gray-50 cursor-pointer';
   }
-  if (result.verdict === 'CORRECT' && selected === optId) {
+  if (result.verdict === 'CORRECT' && selected === optKey) {
     return 'border-green-500 bg-green-50 text-green-800';
   }
   if (result.verdict === 'WRONG') {
-    if (selected === optId) return 'border-red-500 bg-red-50 text-red-800';
-    if (result.correctOptionId === optId) return 'border-green-500 bg-green-50 text-green-800';
+    if (selected === optKey) return 'border-red-500 bg-red-50 text-red-800';
+    if (result.correctAnswer === optKey) return 'border-green-500 bg-green-50 text-green-800';
   }
   return 'border-gray-100 bg-gray-50 text-gray-400';
 }
@@ -70,7 +70,7 @@ function ProblemDetailSkeleton() {
 }
 
 export default function ProblemDetailPage({ params }: { params: { id: string } }) {
-  const id = parseInt(params.id, 10);
+  const id = params.id;
   const router = useRouter();
 
   const { data: problem, isLoading } = useProblem(id);
@@ -78,15 +78,18 @@ export default function ProblemDetailPage({ params }: { params: { id: string } }
   const submitMutation = usePracticeSubmit();
 
   const [activeTab, setActiveTab] = useState<'statement' | 'answer'>('statement');
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const [shortAnswer, setShortAnswer] = useState('');
   const [result, setResult] = useState<SubmissionResult | null>(null);
+  const [startTime] = useState(() => Date.now());
 
   const handleSubmit = () => {
     if (!problem) return;
-    const answer = problem.type === 'MCQ' ? String(selected) : shortAnswer.trim();
+    const submittedAnswer =
+      problem.problemType === 'MCQ' ? (selected ?? '') : shortAnswer.trim();
+    const timeTakenSeconds = Math.round((Date.now() - startTime) / 1000);
     submitMutation.mutate(
-      { problemId: id, answer },
+      { problemId: id, submittedAnswer, timeTakenSeconds },
       {
         onSuccess: (data) => {
           setResult(data);
@@ -103,7 +106,7 @@ export default function ProblemDetailPage({ params }: { params: { id: string } }
   };
 
   const handleNext = useCallback(() => {
-    const next = recommended?.find((p) => p.id !== id && !p.isSolved);
+    const next = recommended?.find((p) => p.id !== id && !p.solved);
     router.push(next ? `/problems/${next.id}` : '/problems');
   }, [recommended, id, router]);
 
@@ -126,8 +129,10 @@ export default function ProblemDetailPage({ params }: { params: { id: string } }
   const categoryKey = problem.category as ProblemCategory;
   const categoryLabel = CATEGORY_LABELS[categoryKey] ?? problem.category;
   const catColor = CATEGORY_COLORS[categoryKey] ?? { bg: 'bg-gray-100', text: 'text-gray-600' };
-  const diffBadge = DIFF_BADGE[problem.difficultyLabel] ?? 'bg-gray-100 text-gray-600';
-  const canSubmit = problem.type === 'MCQ' ? selected !== null : shortAnswer.trim().length > 0;
+  const diffLabel = DIFFICULTY_LABELS[problem.difficulty] ?? problem.difficulty;
+  const diffBadge = DIFF_BADGE[diffLabel] ?? 'bg-gray-100 text-gray-600';
+  const canSubmit =
+    problem.problemType === 'MCQ' ? selected !== null : shortAnswer.trim().length > 0;
 
   // ── Statement panel ──────────────────────────────────────────
   const StatementPanel = (
@@ -135,9 +140,9 @@ export default function ProblemDetailPage({ params }: { params: { id: string } }
       <div className="p-6 border-b border-gray-100">
         <div className="flex items-start gap-3 mb-4">
           <h1 className="flex-1 text-xl font-bold text-gray-900 font-bengali leading-snug">
-            {problem.title}
+            {problem.titleBangla}
           </h1>
-          {problem.isSolved && (
+          {problem.solved && (
             <span className="flex-shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-xs font-semibold text-green-700 font-bengali">
               ✓ সমাধান করা
             </span>
@@ -148,22 +153,19 @@ export default function ProblemDetailPage({ params }: { params: { id: string } }
             {categoryLabel}
           </span>
           <span className={`rounded-full px-3 py-1 font-semibold ${diffBadge}`}>
-            {problem.difficultyLabel}
+            {diffLabel}
           </span>
           <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-500">
-            রেটিং {toBengaliNumber(problem.difficulty)}
+            রেটিং {toBengaliNumber(problem.difficultyRating)}
           </span>
           <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-500">
-            {toBengaliNumber(problem.solveCount)} সমাধান
-          </span>
-          <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-500">
-            {problem.type === 'MCQ' ? 'বহুনির্বাচনী' : 'সংক্ষিপ্ত উত্তর'}
+            {problem.problemType === 'MCQ' ? 'বহুনির্বাচনী' : 'সংক্ষিপ্ত উত্তর'}
           </span>
         </div>
       </div>
       <div className="p-6">
         <p className="text-sm text-gray-800 font-bengali leading-loose whitespace-pre-wrap">
-          {problem.statement}
+          {problem.questionBangla}
         </p>
       </div>
     </div>
@@ -173,32 +175,32 @@ export default function ProblemDetailPage({ params }: { params: { id: string } }
   const SubmissionPanel = (
     <div className="rounded-xl border border-gray-100 bg-white shadow-sm p-5 space-y-4">
       <h2 className="text-sm font-bold text-gray-700 font-bengali">
-        {problem.type === 'MCQ' ? 'সঠিক উত্তর বেছে নাও' : 'তোমার উত্তর লেখো'}
+        {problem.problemType === 'MCQ' ? 'সঠিক উত্তর বেছে নাও' : 'তোমার উত্তর লেখো'}
       </h2>
 
       {/* MCQ options */}
-      {problem.type === 'MCQ' && problem.options && (
+      {problem.problemType === 'MCQ' && problem.options && (
         <div className="space-y-2.5">
           {problem.options.map((opt, idx) => (
             <button
-              key={opt.id}
+              key={opt.optionKey}
               disabled={!!result}
-              onClick={() => !result && setSelected(opt.id)}
+              onClick={() => !result && setSelected(opt.optionKey)}
               className={`w-full text-left rounded-lg border-2 px-4 py-3 text-sm font-bengali transition-all flex items-start gap-3 ${optionStyle(
-                opt.id,
+                opt.optionKey,
                 selected,
                 result,
               )}`}
             >
               <span className="flex-shrink-0 font-bold w-5">{OPTION_LABELS[idx]}.</span>
-              <span>{opt.text}</span>
+              <span>{opt.optionTextBangla}</span>
             </button>
           ))}
         </div>
       )}
 
       {/* Short answer */}
-      {problem.type === 'SHORT_ANSWER' && (
+      {problem.problemType === 'SHORT_ANSWER' && (
         <textarea
           disabled={!!result}
           rows={4}

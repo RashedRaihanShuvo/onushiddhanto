@@ -11,39 +11,44 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-function buildOptionsPayload(data: ProblemFormValues) {
-  if (data.type !== 'MCQ') return undefined;
-  const texts: Record<string, string | undefined> = {
-    A: data.optionA,
-    B: data.optionB,
-    C: data.optionC,
-    D: data.optionD,
+function buildPayload(data: ProblemFormValues) {
+  const options =
+    data.problemType === 'MCQ'
+      ? (
+          ['A', 'B', 'C', 'D'] as const
+        ).map((key) => ({
+          optionKey: key,
+          optionTextBangla: ({
+            A: data.optionA,
+            B: data.optionB,
+            C: data.optionC,
+            D: data.optionD,
+          }[key] ?? ''),
+        }))
+      : undefined;
+
+  return {
+    titleBangla: data.titleBangla,
+    questionBangla: data.questionBangla,
+    explanationBangla: data.explanationBangla || undefined,
+    category: data.category,
+    difficulty: data.difficulty,
+    problemType: data.problemType,
+    difficultyRating: data.difficultyRating,
+    correctAnswer: data.problemType === 'MCQ' ? (data.correctOption ?? '') : data.questionBangla,
+    options,
   };
-  return (['A', 'B', 'C', 'D'] as const).map((key) => ({
-    text: texts[key] ?? '',
-    isCorrect: data.correctOption === key,
-  }));
 }
 
 export default function EditProblemPage({ params }: Props) {
   const { id } = use(params);
-  const problemId = Number(id);
   const router = useRouter();
 
-  const { data: problem, isLoading } = useAdminProblem(isNaN(problemId) ? null : problemId);
-  const updateMutation = useUpdateProblem(problemId);
+  const { data: problem, isLoading } = useAdminProblem(id || null);
+  const updateMutation = useUpdateProblem(id);
 
   const handleSubmit = async (data: ProblemFormValues) => {
-    await updateMutation.mutateAsync({
-      title: data.title,
-      statement: data.statement,
-      category: data.category,
-      difficulty: data.difficulty,
-      difficultyLevel: data.difficultyLevel,
-      type: data.type,
-      options: buildOptionsPayload(data),
-      explanation: data.explanation,
-    });
+    await updateMutation.mutateAsync(buildPayload(data));
     router.push('/admin/problems');
   };
 
@@ -77,7 +82,7 @@ export default function EditProblemPage({ params }: Props) {
           <ArrowLeft className="h-4 w-4" /> সমস্যার তালিকায় ফিরুন
         </button>
         <h1 className="text-2xl font-bold text-gray-900 font-bengali">সমস্যা সম্পাদনা</h1>
-        <p className="mt-1 text-sm text-gray-500 font-bengali line-clamp-1">{problem.title}</p>
+        <p className="mt-1 text-sm text-gray-500 font-bengali line-clamp-1">{problem.titleBangla}</p>
       </div>
 
       <div className="rounded-xl border border-gray-200 bg-white p-6">

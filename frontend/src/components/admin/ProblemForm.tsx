@@ -18,10 +18,22 @@ interface ProblemFormProps {
 }
 
 const DIFFICULTY_LEVELS = [
+  { value: 'BEGINNER', label: 'শিক্ষার্থী', color: 'teal' },
   { value: 'EASY', label: 'সহজ', color: 'green' },
   { value: 'MEDIUM', label: 'মধ্যম', color: 'amber' },
   { value: 'HARD', label: 'কঠিন', color: 'red' },
+  { value: 'EXPERT', label: 'অতি কঠিন', color: 'purple' },
 ] as const;
+
+type DifficultyColor = 'teal' | 'green' | 'amber' | 'red' | 'purple';
+
+const colorMap: Record<DifficultyColor, { active: string; inactive: string }> = {
+  teal:   { active: 'border-teal-600 bg-teal-50 text-teal-700',   inactive: 'border-gray-200 text-gray-600 hover:border-teal-300' },
+  green:  { active: 'border-green-600 bg-green-50 text-green-700', inactive: 'border-gray-200 text-gray-600 hover:border-green-300' },
+  amber:  { active: 'border-amber-500 bg-amber-50 text-amber-700', inactive: 'border-gray-200 text-gray-600 hover:border-amber-300' },
+  red:    { active: 'border-red-500 bg-red-50 text-red-700',       inactive: 'border-gray-200 text-gray-600 hover:border-red-300' },
+  purple: { active: 'border-purple-500 bg-purple-50 text-purple-700', inactive: 'border-gray-200 text-gray-600 hover:border-purple-300' },
+};
 
 const MCQ_OPTIONS: { key: 'A' | 'B' | 'C' | 'D'; label: string }[] = [
   { key: 'A', label: 'ক' },
@@ -30,7 +42,6 @@ const MCQ_OPTIONS: { key: 'A' | 'B' | 'C' | 'D'; label: string }[] = [
   { key: 'D', label: 'ঘ' },
 ];
 
-// Simple markdown → safe HTML (admin-only context, no external deps needed)
 function renderMarkdown(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -56,12 +67,6 @@ function SpinnerIcon() {
   );
 }
 
-// Detect which option was correct from existing problem
-function detectCorrectOption(problem: Problem): 'A' | 'B' | 'C' | 'D' | undefined {
-  // Backend may mark one option differently — we default to undefined if unknown
-  return undefined;
-}
-
 export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFormProps) {
   const router = useRouter();
   const [toast, setToast] = useState<ToastData | null>(null);
@@ -78,26 +83,25 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
   } = useForm<ProblemFormValues>({
     resolver: zodResolver(problemSchema),
     defaultValues: {
-      title: problem?.title ?? '',
-      statement: problem?.statement ?? '',
+      titleBangla: problem?.titleBangla ?? '',
+      questionBangla: problem?.questionBangla ?? '',
+      explanationBangla: problem?.explanationBangla ?? '',
       category: problem?.category ?? '',
-      difficultyLevel: 'EASY',
-      difficulty: problem?.difficulty ?? 1000,
-      type: problem?.type ?? 'MCQ',
-      optionA: existingOptions[0]?.text ?? '',
-      optionB: existingOptions[1]?.text ?? '',
-      optionC: existingOptions[2]?.text ?? '',
-      optionD: existingOptions[3]?.text ?? '',
-      correctOption: detectCorrectOption(problem!),
-      explanation: '',
+      difficulty: problem?.difficulty ?? 'EASY',
+      difficultyRating: problem?.difficultyRating ?? 1000,
+      problemType: problem?.problemType ?? 'MCQ',
+      optionA: existingOptions[0]?.optionTextBangla ?? '',
+      optionB: existingOptions[1]?.optionTextBangla ?? '',
+      optionC: existingOptions[2]?.optionTextBangla ?? '',
+      optionD: existingOptions[3]?.optionTextBangla ?? '',
+      correctOption: undefined,
     },
   });
 
-  const problemType = watch('type');
-  const difficultyLevel = watch('difficultyLevel');
-  const statement = watch('statement');
+  const problemType = watch('problemType');
+  const difficulty = watch('difficulty');
+  const questionBangla = watch('questionBangla');
 
-  // Warn on browser back / refresh when form is dirty
   useEffect(() => {
     if (!isDirty) return;
     const handler = (e: BeforeUnloadEvent) => {
@@ -136,12 +140,12 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
             শিরোনাম <span className="text-red-500">*</span>
           </label>
           <input
-            {...register('title')}
-            className={inputClass(!!errors.title)}
+            {...register('titleBangla')}
+            className={inputClass(!!errors.titleBangla)}
             placeholder="সমস্যার শিরোনাম লিখুন"
           />
-          {errors.title && (
-            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.title.message}</p>
+          {errors.titleBangla && (
+            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.titleBangla.message}</p>
           )}
         </div>
 
@@ -166,22 +170,22 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
 
           {showPreview ? (
             <div className="min-h-[200px] rounded-lg border border-gray-200 bg-gray-50 p-4 font-bengali text-gray-800 text-sm leading-relaxed">
-              {statement ? (
-                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(statement) }} />
+              {questionBangla ? (
+                <div dangerouslySetInnerHTML={{ __html: renderMarkdown(questionBangla) }} />
               ) : (
                 <p className="text-gray-400 italic">কোনো বিবরণ নেই…</p>
               )}
             </div>
           ) : (
             <textarea
-              {...register('statement')}
+              {...register('questionBangla')}
               rows={8}
-              className={`${inputClass(!!errors.statement)} resize-y`}
-              placeholder="সমস্যার বিবরণ লিখুন (মার্কডাউন সমর্থিত: **굵게**, *বাঁকা*, # শিরোনাম, - তালিকা)"
+              className={`${inputClass(!!errors.questionBangla)} resize-y`}
+              placeholder="সমস্যার বিবরণ লিখুন (মার্কডাউন সমর্থিত)"
             />
           )}
-          {errors.statement && (
-            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.statement.message}</p>
+          {errors.questionBangla && (
+            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.questionBangla.message}</p>
           )}
         </div>
 
@@ -207,18 +211,18 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
 
           <div>
             <label className="block mb-1.5 text-sm font-medium text-gray-700 font-bengali">
-              কঠিনতা রেটিং (৮০০–২০০০) <span className="text-red-500">*</span>
+              কঠিনতা রেটিং (৮০০–৩৫০০) <span className="text-red-500">*</span>
             </label>
             <input
               type="number"
-              {...register('difficulty', { valueAsNumber: true })}
+              {...register('difficultyRating', { valueAsNumber: true })}
               min={800}
-              max={2000}
+              max={3500}
               step={50}
-              className={inputClass(!!errors.difficulty)}
+              className={inputClass(!!errors.difficultyRating)}
             />
-            {errors.difficulty && (
-              <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.difficulty.message}</p>
+            {errors.difficultyRating && (
+              <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.difficultyRating.message}</p>
             )}
           </div>
         </div>
@@ -228,28 +232,26 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
           <label className="block mb-2 text-sm font-medium text-gray-700 font-bengali">
             কঠিনতা স্তর <span className="text-red-500">*</span>
           </label>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {DIFFICULTY_LEVELS.map(({ value, label, color }) => {
-              const active = difficultyLevel === value;
-              const colorMap = {
-                green: active ? 'border-green-600 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600 hover:border-green-300',
-                amber: active ? 'border-amber-500 bg-amber-50 text-amber-700' : 'border-gray-200 text-gray-600 hover:border-amber-300',
-                red: active ? 'border-red-500 bg-red-50 text-red-700' : 'border-gray-200 text-gray-600 hover:border-red-300',
-              };
+              const active = difficulty === value;
+              const style = colorMap[color as DifficultyColor];
               return (
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setValue('difficultyLevel', value, { shouldDirty: true })}
-                  className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-semibold font-bengali transition-colors bg-white ${colorMap[color]}`}
+                  onClick={() => setValue('difficulty', value, { shouldDirty: true })}
+                  className={`rounded-lg border px-3 py-2 text-sm font-semibold font-bengali transition-colors bg-white ${
+                    active ? style.active : style.inactive
+                  }`}
                 >
                   {label}
                 </button>
               );
             })}
           </div>
-          {errors.difficultyLevel && (
-            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.difficultyLevel.message}</p>
+          {errors.difficulty && (
+            <p className="mt-1.5 text-xs text-red-600 font-bengali">{errors.difficulty.message}</p>
           )}
         </div>
 
@@ -263,7 +265,7 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
               <button
                 key={t}
                 type="button"
-                onClick={() => setValue('type', t, { shouldDirty: true })}
+                onClick={() => setValue('problemType', t, { shouldDirty: true })}
                 className={`flex-1 py-2.5 text-sm font-semibold font-bengali transition-colors first:border-r first:border-gray-200 ${
                   problemType === t ? 'bg-primary-700 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'
                 }`}
@@ -287,12 +289,10 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
 
                 return (
                   <div key={key} className="flex items-center gap-3">
-                    {/* Bengali letter badge */}
                     <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-100">
                       <span className="text-xs font-bold text-primary-700 font-bengali">{label}</span>
                     </div>
 
-                    {/* Option text */}
                     <input
                       {...register(fieldKey)}
                       className={`flex-1 rounded-lg border px-3.5 py-2 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary-700/20 focus:border-primary-700 font-bengali ${
@@ -301,7 +301,6 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
                       placeholder={`${label} অপশন লিখুন`}
                     />
 
-                    {/* Radio for correct answer */}
                     <label className="flex-shrink-0 cursor-pointer" title="সঠিক উত্তর">
                       <input
                         type="radio"
@@ -342,7 +341,7 @@ export function ProblemForm({ problem, onSubmit, isSubmitting, mode }: ProblemFo
                 ব্যাখ্যা <span className="text-gray-400">(ঐচ্ছিক)</span>
               </label>
               <textarea
-                {...register('explanation')}
+                {...register('explanationBangla')}
                 rows={3}
                 className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm outline-none transition-colors focus:ring-2 focus:ring-primary-700/20 focus:border-primary-700 font-bengali resize-y hover:border-gray-400"
                 placeholder="সঠিক উত্তরের ব্যাখ্যা লিখুন (ঐচ্ছিক)"

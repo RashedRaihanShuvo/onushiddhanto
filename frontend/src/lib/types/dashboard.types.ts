@@ -44,8 +44,8 @@ export interface CategoryRating {
 }
 
 export interface RecentSubmission {
-  id: number;
-  problemId: number;
+  id: string;
+  problemId: string;
   problemTitle: string;
   verdict: 'CORRECT' | 'WRONG' | 'PARTIAL';
   submittedAt: string;
@@ -53,7 +53,7 @@ export interface RecentSubmission {
 }
 
 export interface UpcomingContest {
-  id: number;
+  id: string;
   title: string;
   startTime: string;
   endTime: string;
@@ -62,7 +62,7 @@ export interface UpcomingContest {
 }
 
 export interface ContestHistoryEntry {
-  contestId: number;
+  contestId: string;
   contestTitle: string;
   rank: number;
   ratingChange: number;
@@ -71,7 +71,7 @@ export interface ContestHistoryEntry {
 }
 
 export interface UserProfile {
-  userId: number;
+  userId: string;
   username: string;
   name: string;
   email?: string;
@@ -98,7 +98,7 @@ export interface DashboardResponse {
 
 export interface GlobalLeaderboardEntry {
   rank: number;
-  userId: number;
+  userId: string;
   username: string;
   name: string;
   rating: number;

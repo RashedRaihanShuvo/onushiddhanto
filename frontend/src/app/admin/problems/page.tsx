@@ -39,10 +39,11 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const DIFFICULTY_BADGE: Record<string, string> = {
-  সহজ: 'bg-green-100 text-green-700',
-  মধ্যম: 'bg-amber-100 text-amber-700',
-  কঠিন: 'bg-red-100 text-red-700',
-  'অতি কঠিন': 'bg-purple-100 text-purple-700',
+  BEGINNER: 'bg-teal-100 text-teal-700',
+  EASY: 'bg-green-100 text-green-700',
+  MEDIUM: 'bg-amber-100 text-amber-700',
+  HARD: 'bg-red-100 text-red-700',
+  EXPERT: 'bg-purple-100 text-purple-700',
 };
 
 function TableSkeleton() {
@@ -64,7 +65,7 @@ export default function AdminProblemsPage() {
   const [filter, setFilter] = useState<AdminProblemFilter>({ page: 0, size: 20 });
   const [search, setSearch] = useState('');
   const [toast, setToast] = useState<ToastData | null>(null);
-  const [confirmDelete, setConfirmDelete] = useState<number | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
 
   const { data, isLoading } = useAdminProblems(filter);
   const deleteMutation = useDeleteProblem();
@@ -82,7 +83,7 @@ export default function AdminProblemsPage() {
     updateFilter({ search: search || undefined });
   };
 
-  const handlePublish = async (id: number) => {
+  const handlePublish = async (id: string) => {
     try {
       await publishMutation.mutateAsync(id);
       setToast({ message: 'সমস্যাটি সফলভাবে প্রকাশিত হয়েছে!', type: 'success' });
@@ -91,7 +92,7 @@ export default function AdminProblemsPage() {
     }
   };
 
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id: string) => {
     try {
       await deleteMutation.mutateAsync(id);
       setConfirmDelete(null);
@@ -233,7 +234,7 @@ export default function AdminProblemsPage() {
                     <tr key={problem.id} className="hover:bg-gray-50 transition-colors">
                       <td className="px-4 py-3.5">
                         <div>
-                          <p className="font-medium text-gray-800 font-bengali line-clamp-1">{problem.title}</p>
+                          <p className="font-medium text-gray-800 font-bengali line-clamp-1">{problem.titleBangla}</p>
                           <p className="text-xs text-gray-400 font-bengali mt-0.5 sm:hidden">
                             {CATEGORY_LABELS[problem.category as keyof typeof CATEGORY_LABELS] ?? problem.category}
                           </p>
@@ -245,8 +246,8 @@ export default function AdminProblemsPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3.5 hidden md:table-cell">
-                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold font-bengali ${DIFFICULTY_BADGE[problem.difficultyLabel] ?? 'bg-gray-100 text-gray-600'}`}>
-                          {problem.difficultyLabel}
+                        <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold font-bengali ${DIFFICULTY_BADGE[problem.difficulty] ?? 'bg-gray-100 text-gray-600'}`}>
+                          {problem.difficulty}
                         </span>
                       </td>
                       <td className="px-4 py-3.5">

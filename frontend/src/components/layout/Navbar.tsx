@@ -18,7 +18,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { user } = useAuthStore();
   const { logout } = useAuth();
-  const ratingInfo = user ? getRatingInfo(user.rating) : null;
+  const ratingInfo = user ? getRatingInfo(user.overallRating ?? 0) : null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-sm">
@@ -59,7 +59,7 @@ export function Navbar() {
               <div className="hidden sm:block text-left">
                 <p className="text-xs font-medium text-gray-900 font-bengali">{user.name}</p>
                 <p className={`text-xs font-semibold ${ratingInfo?.color}`}>
-                  {user.rating} • {ratingInfo?.tier}
+                  {user.overallRating ?? 0} • {ratingInfo?.tier}
                 </p>
               </div>
             </Link>

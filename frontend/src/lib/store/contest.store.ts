@@ -1,13 +1,13 @@
 import { create } from 'zustand';
-import type { Contest } from '@/lib/types/contest.types';
+import type { ContestDetail } from '@/lib/types/contest.types';
 
 interface ContestState {
-  activeContest: Contest | null;
-  solvedProblems: number[];
-  selectedProblemId: number | null;
-  setActiveContest: (contest: Contest | null) => void;
-  markSolved: (id: number) => void;
-  selectProblem: (id: number | null) => void;
+  activeContest: ContestDetail | null;
+  solvedProblems: string[];
+  selectedProblemId: string | null;
+  setActiveContest: (contest: ContestDetail | null) => void;
+  markSolved: (id: string) => void;
+  selectProblem: (id: string | null) => void;
   reset: () => void;
 }
 

@@ -6,27 +6,25 @@ import { ContestForm } from '@/components/admin/ContestForm';
 import { useCreateContest } from '@/lib/hooks/useAdmin';
 import { adminContestApi } from '@/lib/api/admin.api';
 import type { ContestFormValues } from '@/lib/validators/admin.schema';
-import type { ContestProblem } from '@/lib/types/contest.types';
+import type { ProblemSummary } from '@/lib/types/problem.types';
 
 export default function NewContestPage() {
   const router = useRouter();
   const createMutation = useCreateContest();
 
-  const handleSubmit = async (data: ContestFormValues, problems: ContestProblem[]) => {
-    // 1. Create the contest
+  const handleSubmit = async (data: ContestFormValues, problems: ProblemSummary[]) => {
     const contest = await createMutation.mutateAsync({
       title: data.title,
-      description: data.description,
+      descriptionBangla: data.descriptionBangla || undefined,
       startTime: new Date(data.startTime).toISOString(),
-      durationMinutes: data.durationMinutes,
+      endTime: new Date(data.endTime).toISOString(),
     });
 
-    // 2. Add each problem in order
     for (const problem of problems) {
       try {
         await adminContestApi.addProblem(contest.id, problem.id);
       } catch {
-        // Best effort — continue even if one fails
+        // best effort
       }
     }
 

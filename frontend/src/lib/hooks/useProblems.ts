@@ -13,7 +13,7 @@ export function useProblems(filter: ProblemFilter = {}) {
   });
 }
 
-export function useProblem(id: number) {
+export function useProblem(id: string) {
   return useQuery({
     queryKey: ['problem', id],
     queryFn: () => problemApi.getById(id),

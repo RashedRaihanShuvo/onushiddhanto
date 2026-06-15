@@ -4,19 +4,12 @@ import { useState } from 'react';
 import { Search, Plus, X, ChevronUp, ChevronDown } from 'lucide-react';
 import { usePublishedProblems } from '@/lib/hooks/useAdmin';
 import { CATEGORY_LABELS } from '@/lib/types/problem.types';
-import type { ContestProblem } from '@/lib/types/contest.types';
+import type { ProblemSummary } from '@/lib/types/problem.types';
 
 interface ContestProblemManagerProps {
-  value: ContestProblem[];
-  onChange: (problems: ContestProblem[]) => void;
+  value: ProblemSummary[];
+  onChange: (problems: ProblemSummary[]) => void;
 }
-
-const DIFFICULTY_BADGE: Record<string, string> = {
-  সহজ: 'bg-green-100 text-green-700',
-  মধ্যম: 'bg-amber-100 text-amber-700',
-  কঠিন: 'bg-red-100 text-red-700',
-  'অতি কঠিন': 'bg-purple-100 text-purple-700',
-};
 
 export function ContestProblemManager({ value: selected, onChange }: ContestProblemManagerProps) {
   const [search, setSearch] = useState('');
@@ -26,19 +19,18 @@ export function ContestProblemManager({ value: selected, onChange }: ContestProb
 
   const handleSearchChange = (q: string) => {
     setSearch(q);
-    // simple debounce via state update
     const t = setTimeout(() => setDebouncedSearch(q), 400);
     return () => clearTimeout(t);
   };
 
   const selectedIds = new Set(selected.map((p) => p.id));
 
-  const addProblem = (problem: { id: number; title: string; difficulty: number; category: string }) => {
+  const addProblem = (problem: ProblemSummary) => {
     if (selectedIds.has(problem.id)) return;
-    onChange([...selected, { id: problem.id, title: problem.title, difficulty: problem.difficulty, category: problem.category }]);
+    onChange([...selected, problem]);
   };
 
-  const removeProblem = (id: number) => {
+  const removeProblem = (id: string) => {
     onChange(selected.filter((p) => p.id !== id));
   };
 
@@ -93,7 +85,9 @@ export function ContestProblemManager({ value: selected, onChange }: ContestProb
                     className="flex items-center justify-between gap-3 px-3 py-2.5 border-b border-gray-50 last:border-0 hover:bg-gray-50"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-gray-800 font-bengali">{p.title}</p>
+                      <p className="truncate text-sm font-medium text-gray-800 font-bengali">
+                        {p.titleBangla}
+                      </p>
                       <p className="text-xs text-gray-400 font-bengali">{categoryLabel(p.category)}</p>
                     </div>
                     <button
@@ -132,18 +126,17 @@ export function ContestProblemManager({ value: selected, onChange }: ContestProb
                 key={problem.id}
                 className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-3 py-2.5"
               >
-                {/* Order number */}
                 <span className="w-6 flex-shrink-0 text-center text-xs font-bold text-gray-400">
                   {index + 1}
                 </span>
 
-                {/* Title + category */}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-gray-800 font-bengali">{problem.title}</p>
+                  <p className="truncate text-sm font-medium text-gray-800 font-bengali">
+                    {problem.titleBangla}
+                  </p>
                   <p className="text-xs text-gray-400 font-bengali">{categoryLabel(problem.category)}</p>
                 </div>
 
-                {/* Reorder arrows */}
                 <div className="flex flex-col gap-0.5">
                   <button
                     type="button"
@@ -165,7 +158,6 @@ export function ContestProblemManager({ value: selected, onChange }: ContestProb
                   </button>
                 </div>
 
-                {/* Remove */}
                 <button
                   type="button"
                   onClick={() => removeProblem(problem.id)}

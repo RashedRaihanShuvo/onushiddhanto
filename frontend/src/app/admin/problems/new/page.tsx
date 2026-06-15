@@ -6,18 +6,33 @@ import { ProblemForm } from '@/components/admin/ProblemForm';
 import { useCreateProblem } from '@/lib/hooks/useAdmin';
 import type { ProblemFormValues } from '@/lib/validators/admin.schema';
 
-function buildOptionsPayload(data: ProblemFormValues) {
-  if (data.type !== 'MCQ') return undefined;
-  const texts: Record<string, string | undefined> = {
-    A: data.optionA,
-    B: data.optionB,
-    C: data.optionC,
-    D: data.optionD,
+function buildPayload(data: ProblemFormValues) {
+  const options =
+    data.problemType === 'MCQ'
+      ? (
+          ['A', 'B', 'C', 'D'] as const
+        ).map((key) => ({
+          optionKey: key,
+          optionTextBangla: ({
+            A: data.optionA,
+            B: data.optionB,
+            C: data.optionC,
+            D: data.optionD,
+          }[key] ?? ''),
+        }))
+      : undefined;
+
+  return {
+    titleBangla: data.titleBangla,
+    questionBangla: data.questionBangla,
+    explanationBangla: data.explanationBangla || undefined,
+    category: data.category,
+    difficulty: data.difficulty,
+    problemType: data.problemType,
+    difficultyRating: data.difficultyRating,
+    correctAnswer: data.problemType === 'MCQ' ? (data.correctOption ?? '') : data.questionBangla,
+    options,
   };
-  return (['A', 'B', 'C', 'D'] as const).map((key) => ({
-    text: texts[key] ?? '',
-    isCorrect: data.correctOption === key,
-  }));
 }
 
 export default function NewProblemPage() {
@@ -25,22 +40,12 @@ export default function NewProblemPage() {
   const createMutation = useCreateProblem();
 
   const handleSubmit = async (data: ProblemFormValues) => {
-    await createMutation.mutateAsync({
-      title: data.title,
-      statement: data.statement,
-      category: data.category,
-      difficulty: data.difficulty,
-      difficultyLevel: data.difficultyLevel,
-      type: data.type,
-      options: buildOptionsPayload(data),
-      explanation: data.explanation,
-    });
+    await createMutation.mutateAsync(buildPayload(data));
     router.push('/admin/problems');
   };
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 animate-fade-in">
-      {/* Back button + heading */}
       <div>
         <button
           onClick={() => router.push('/admin/problems')}

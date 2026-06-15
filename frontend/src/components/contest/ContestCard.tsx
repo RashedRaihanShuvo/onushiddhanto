@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { Clock, Users, Trophy } from 'lucide-react';
 import { formatDateTime, formatDuration, toBengaliNumber } from '@/lib/utils/format';
 import { LiveTimer } from './LiveTimer';
-import type { Contest } from '@/lib/types/contest.types';
+import type { ContestSummary } from '@/lib/types/contest.types';
 
 interface Props {
-  contest: Contest;
+  contest: ContestSummary;
 }
 
 const STATUS_CONFIG = {
@@ -43,9 +43,11 @@ export function ContestCard({ contest }: Props) {
       <h3 className="text-base font-bold text-gray-900 group-hover:text-primary-700 font-bengali mb-1.5 line-clamp-2">
         {contest.title}
       </h3>
-      <p className="text-xs text-gray-500 font-bengali mb-3 line-clamp-2 flex-1">
-        {contest.description}
-      </p>
+      {contest.descriptionBangla && (
+        <p className="text-xs text-gray-500 font-bengali mb-3 line-clamp-2 flex-1">
+          {contest.descriptionBangla}
+        </p>
+      )}
 
       {/* Live countdown inline */}
       {isLive && (
@@ -67,7 +69,7 @@ export function ContestCard({ contest }: Props) {
         </div>
         <div className="flex items-center gap-1.5">
           <Users className="h-3.5 w-3.5 flex-shrink-0" />
-          <span>{toBengaliNumber(contest.registrationCount)} জন নিবন্ধিত</span>
+          <span>{toBengaliNumber(contest.totalRegistered)} জন নিবন্ধিত</span>
         </div>
       </div>
 

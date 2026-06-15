@@ -1,51 +1,67 @@
 export type ContestStatus = 'DRAFT' | 'SCHEDULED' | 'LIVE' | 'ENDED' | 'RATED';
 
-export interface ContestProblem {
-  id: number;
-  title: string;
-  difficulty: number;
+// Matches ContestDetailResponse.ContestProblemInfo
+export interface ContestProblemInfo {
+  problemId: string;
+  titleBangla: string;
   category: string;
+  difficulty: string;
+  problemOrder: number;
+  pointValue: number;
+  difficultyRating: number;
 }
 
-export interface ContestProblemFull {
-  id: number;
+// Matches ContestResponse (list item)
+export interface ContestSummary {
+  id: string;
   title: string;
-  statement: string;
-  type: 'MCQ' | 'SHORT_ANSWER';
-  difficulty: number;
-  difficultyLabel: string;
-  category: string;
-  tags: string[];
-  options?: { id: number; text: string }[];
-  solveCount: number;
-  attemptCount: number;
-}
-
-export interface Contest {
-  id: number;
-  title: string;
-  description: string;
+  descriptionBangla?: string;
   startTime: string;
   endTime: string;
+  durationMinutes: number;
   status: ContestStatus;
-  registrationCount: number;
-  problems: ContestProblem[];
-  isRegistered?: boolean;
+  totalProblems: number;
+  totalRegistered: number;
+  createdAt: string;
 }
 
+// Matches ContestDetailResponse (single contest)
+export interface ContestDetail {
+  id: string;
+  title: string;
+  descriptionBangla?: string;
+  startTime: string;
+  endTime: string;
+  durationMinutes: number;
+  status: ContestStatus;
+  totalRegistered: number;
+  isRegistered: boolean;
+  problems?: ContestProblemInfo[];
+  createdAt: string;
+}
+
+// Matches LeaderboardResponse.LeaderboardEntry
 export interface LeaderboardEntry {
   rank: number;
-  userId: number;
-  username: string;
-  name: string;
-  score: number;
-  solvedCount: number;
-  wrongAttempts: number;
-  lastSubmissionTime: string;
+  studentId: string;
+  studentName: string;
+  totalScore: number;
+  solveCount: number;
+  lastSolveTime?: string;
+}
+
+// Matches LeaderboardResponse wrapper
+export interface LeaderboardResponse {
+  contestId: string;
+  contestTitle: string;
+  contestStatus: ContestStatus;
+  totalParticipants: number;
+  generatedAt: string;
+  entries: LeaderboardEntry[];
 }
 
 export interface ContestListResponse {
-  content: Contest[];
+  content: ContestSummary[];
   totalElements: number;
   totalPages: number;
   number: number;
