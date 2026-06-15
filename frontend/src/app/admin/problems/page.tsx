@@ -168,8 +168,8 @@ export default function AdminProblemsPage() {
 
           {/* Status */}
           <select
-            value={filter.publicationStatus ?? ''}
-            onChange={(e) => updateFilter({ publicationStatus: e.target.value as AdminProblemFilter['publicationStatus'] })}
+            value={filter.status ?? ''}
+            onChange={(e) => updateFilter({ status: e.target.value as AdminProblemFilter['status'] })}
             className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 focus:border-primary-700 focus:outline-none font-bengali"
           >
             {STATUS_OPTIONS.map(({ key, label }) => (

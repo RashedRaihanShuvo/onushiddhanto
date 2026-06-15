@@ -5,7 +5,7 @@ import type { ContestSummary, ContestDetail, ContestListResponse } from '@/lib/t
 // ─── Problem Admin Types ────────────────────────────────────────────────────
 
 export interface AdminProblemFilter {
-  publicationStatus?: 'DRAFT' | 'PUBLISHED' | '';
+  status?: 'DRAFT' | 'PUBLISHED' | '';
   category?: string;
   difficulty?: string;
   search?: string;
