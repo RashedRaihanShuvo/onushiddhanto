@@ -1,64 +1,65 @@
 'use client';
 
-import { useContests } from '@/lib/hooks/useContest';
+import { useState } from 'react';
+import { useContestList } from '@/lib/hooks/useContest';
+import { ContestCard } from '@/components/contest/ContestCard';
 import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
 import { EmptyState } from '@/components/shared/EmptyState';
-import { formatDateTime, formatDuration } from '@/lib/utils/format';
-import Link from 'next/link';
-import { Clock, Users, Trophy } from 'lucide-react';
 
-const statusLabel: Record<string, { label: string; color: string }> = {
-  SCHEDULED: { label: 'আসন্ন',       color: 'bg-blue-100 text-blue-700'   },
-  LIVE:      { label: 'লাইভ',        color: 'bg-red-100 text-red-700 animate-pulse-slow' },
-  ENDED:     { label: 'শেষ হয়েছে',  color: 'bg-gray-100 text-gray-600'   },
-  RATED:     { label: 'রেটেড',       color: 'bg-purple-100 text-purple-700' },
-  DRAFT:     { label: 'ড্রাফট',      color: 'bg-yellow-100 text-yellow-700' },
+type Tab = 'LIVE' | 'UPCOMING' | 'ENDED';
+
+const TABS: { key: Tab; label: string; status: string }[] = [
+  { key: 'LIVE',     label: 'চলমান',  status: 'LIVE'      },
+  { key: 'UPCOMING', label: 'আসন্ন',  status: 'SCHEDULED' },
+  { key: 'ENDED',    label: 'সমাপ্ত', status: 'ENDED'     },
+];
+
+const EMPTY_MESSAGES: Record<Tab, { title: string; description: string }> = {
+  LIVE:     { title: 'কোনো চলমান প্রতিযোগিতা নেই',  description: 'এই মুহূর্তে কোনো প্রতিযোগিতা চলছে না।' },
+  UPCOMING: { title: 'কোনো আসন্ন প্রতিযোগিতা নেই', description: 'শীঘ্রই নতুন প্রতিযোগিতা আসছে।'         },
+  ENDED:    { title: 'কোনো সমাপ্ত প্রতিযোগিতা নেই', description: 'এখনো কোনো প্রতিযোগিতা শেষ হয়নি।'     },
 };
 
 export default function ContestsPage() {
-  const { data, isLoading } = useContests();
+  const [activeTab, setActiveTab] = useState<Tab>('LIVE');
+  const currentTab = TABS.find((t) => t.key === activeTab)!;
+  const { data, isLoading } = useContestList(currentTab.status);
+  const empty = EMPTY_MESSAGES[activeTab];
 
   return (
     <div className="space-y-6 animate-fade-in">
       <h1 className="text-2xl font-bold text-gray-900 font-bengali">প্রতিযোগিতা</h1>
 
+      {/* Tab bar */}
+      <div className="flex gap-1 border-b border-gray-200">
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key)}
+            className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold font-bengali border-b-2 -mb-px transition-colors ${
+              activeTab === tab.key
+                ? 'border-primary-700 text-primary-700'
+                : 'border-transparent text-gray-500 hover:text-gray-800'
+            }`}
+          >
+            {tab.label}
+            {tab.key === 'LIVE' && (
+              <span className="h-2 w-2 rounded-full bg-red-500 animate-pulse" />
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Content */}
       {isLoading ? (
         <LoadingSpinner text="প্রতিযোগিতা লোড হচ্ছে..." />
       ) : !data?.content?.length ? (
-        <EmptyState title="কোনো প্রতিযোগিতা নেই" description="শীঘ্রই নতুন প্রতিযোগিতা আসছে।" />
+        <EmptyState title={empty.title} description={empty.description} />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.content.map((contest) => {
-            const status = statusLabel[contest.status] ?? statusLabel.DRAFT;
-            return (
-              <Link
-                key={contest.id}
-                href={`/contests/${contest.id}`}
-                className="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <Trophy className="h-5 w-5 text-secondary-500 mt-0.5 flex-shrink-0" />
-                  <span className={`rounded-full px-3 py-0.5 text-xs font-semibold font-bengali ${status.color}`}>
-                    {status.label}
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-gray-900 group-hover:text-primary-700 font-bengali mb-2">
-                  {contest.title}
-                </h3>
-                <p className="text-xs text-gray-500 font-bengali mb-4 line-clamp-2">{contest.description}</p>
-                <div className="space-y-1.5 text-xs text-gray-400 font-bengali">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" />
-                    <span>{formatDateTime(contest.startTime)}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Users className="h-3.5 w-3.5" />
-                    <span>{contest.registrationCount} জন নিবন্ধিত</span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+          {data.content.map((contest) => (
+            <ContestCard key={contest.id} contest={contest} />
+          ))}
         </div>
       )}
     </div>

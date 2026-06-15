@@ -2,6 +2,16 @@
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { contestApi } from '@/lib/api/contest.api';
+import { submissionApi } from '@/lib/api/submission.api';
+import type { SubmissionRequest } from '@/lib/api/submission.api';
+
+export function useContestList(status?: string) {
+  return useQuery({
+    queryKey: ['contests', 'list', status],
+    queryFn: () => contestApi.getAll(0, 20, status),
+    staleTime: 1000 * 60 * 2,
+  });
+}
 
 export function useContests(page = 0) {
   return useQuery({
@@ -16,6 +26,15 @@ export function useContest(id: number) {
     queryKey: ['contest', id],
     queryFn: () => contestApi.getById(id),
     enabled: !!id,
+  });
+}
+
+export function useContestProblems(id: number, enabled = true) {
+  return useQuery({
+    queryKey: ['contest-problems', id],
+    queryFn: () => contestApi.getProblems(id),
+    enabled: !!id && enabled,
+    staleTime: 1000 * 60 * 5,
   });
 }
 
@@ -34,6 +53,16 @@ export function useRegisterContest() {
     mutationFn: (id: number) => contestApi.register(id),
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['contest', id] });
+    },
+  });
+}
+
+export function useContestSubmit(contestId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SubmissionRequest) => submissionApi.submitContest(contestId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['contest-leaderboard', contestId] });
     },
   });
 }

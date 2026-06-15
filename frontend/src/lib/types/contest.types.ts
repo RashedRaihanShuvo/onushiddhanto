@@ -7,6 +7,20 @@ export interface ContestProblem {
   category: string;
 }
 
+export interface ContestProblemFull {
+  id: number;
+  title: string;
+  statement: string;
+  type: 'MCQ' | 'SHORT_ANSWER';
+  difficulty: number;
+  difficultyLabel: string;
+  category: string;
+  tags: string[];
+  options?: { id: number; text: string }[];
+  solveCount: number;
+  attemptCount: number;
+}
+
 export interface Contest {
   id: number;
   title: string;
