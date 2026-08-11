@@ -25,7 +25,6 @@ onushiddhanto/
 ├── backend/         # Spring Boot 3.4.1 REST API (Java 21, Maven)
 ├── frontend/        # Next.js 14 App Router (TypeScript, Tailwind)
 ├── render.yaml      # Render.com Blueprint — backend deploy
-├── build_pptx.py    # একাডেমিক ডিফেন্স প্রেজেন্টেশন জেনারেটর
 └── README.md
 ```
 
@@ -72,11 +71,11 @@ onushiddhanto/
 
 | Phase | মডিউল | স্ট্যাটাস |
 |-------|--------|-----------|
-| 1 | JWT Auth (Register / Login / Refresh / Logout), Rate Limiting, Account Lock | ✅ সম্পন্ন |
+| 1 | JWT Auth (Register / Login / Refresh / Logout), Rate Limiting, Account Lock | 🚧 চলমান |
 | 2 | Problem Management (MCQ + Short Answer), Recommendation Engine | ✅ সম্পন্ন |
-| 3 | Submission System, Elo-style Category Rating, Contest Rating Engine | ✅ সম্পন্ন |
-| 4 | Live Contest System, Real-time Leaderboard, ContestScheduler | ✅ সম্পন্ন |
-| 5 | Student Dashboard, Profile Module, Global Leaderboard | ✅ সম্পন্ন |
+| 3 | Submission System, Elo-style Category Rating, Contest Rating Engine | 🚧 চলমান |
+| 4 | Live Contest System, Real-time Leaderboard, ContestScheduler | 🚧 চলমান |
+| 5 | Student Dashboard, Profile Module, Global Leaderboard | 🚧 চলমান |
 | 6 | Next.js Frontend — সব পেজ, Admin Panel, Charts | ✅ সম্পন্ন |
 | 7 | Deployment — Render (backend) + Vercel (frontend) | 🚧 চলমান |
 
