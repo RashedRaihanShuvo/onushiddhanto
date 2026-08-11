@@ -22,10 +22,12 @@ export const dashboardApi = {
     apiClient.get('/dashboard/weak-topics').then((r) => r.data),
 
   getLeaderboard: (page = 0) =>
-    apiClient.get<GlobalLeaderboardEntry[]>(`/leaderboard?page=${page}`).then((r) => r.data),
+    apiClient.get<{ content: GlobalLeaderboardEntry[] }>(`/leaderboard?page=${page}`)
+      .then((r) => Array.isArray(r.data) ? r.data : (r.data?.content ?? [])),
 
   getCategoryLeaderboard: (category: string) =>
-    apiClient.get<GlobalLeaderboardEntry[]>(`/leaderboard/category/${category}`).then((r) => r.data),
+    apiClient.get<{ content: GlobalLeaderboardEntry[] }>(`/leaderboard/category/${category}`)
+      .then((r) => Array.isArray(r.data) ? r.data : (r.data?.content ?? [])),
 
   getMyRank: () =>
     apiClient.get<MyRankResponse>('/leaderboard/my-rank').then((r) => r.data),

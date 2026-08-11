@@ -26,6 +26,11 @@ USER app
 COPY --from=build /app/target/onushiddhanto-*.jar app.jar
 
 ENV SERVER_PORT=8080
+# Default to prod profile; override with SPRING_PROFILES_ACTIVE env var if needed.
+ENV SPRING_PROFILES_ACTIVE=prod
+
 EXPOSE 8080
 
-ENTRYPOINT ["sh", "-c", "java -jar app.jar"]
+# Exec form (not sh -c) so the JVM receives SIGTERM directly and shuts down cleanly.
+# Keep heap small for Render free tier (512 MB RAM).
+ENTRYPOINT ["java", "-Xms128m", "-Xmx384m", "-jar", "app.jar"]

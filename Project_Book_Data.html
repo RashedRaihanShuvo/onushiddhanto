@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onushiddhanto - Project Book</title>
+<style>
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000;
+    margin: 0;
+    padding: 0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 25mm 25mm 25mm 30mm;
+    box-sizing: border-box;
+    page-break-after: always;
+  }
+  h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+  h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+  }
+  h4 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+  }
+  p {
+    text-align: justify;
+    margin-bottom: 10pt;
+  }
+  .title-page {
+    text-align: center;
+    padding-top: 40mm;
+  }
+  .title-page h1 {
+    font-size: 18pt;
+    margin-bottom: 30pt;
+  }
+  .title-page p {
+    text-align: center;
+    font-size: 12pt;
+    margin-bottom: 10pt;
+  }
+  .italic { font-style: italic; }
+  .bold { font-weight: bold; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12pt 0;
+    font-size: 11pt;
+  }
+  th {
+    background-color: #f0f0f0;
+    border: 1px solid #000;
+    padding: 6pt 8pt;
+    text-align: left;
+    font-weight: bold;
+  }
+  td {
+    border: 1px solid #000;
+    padding: 6pt 8pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  pre, code {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10pt;
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 8pt;
+    display: block;
+    margin: 8pt 0;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  ul, ol {
+    margin: 8pt 0;
+    padding-left: 20pt;
+  }
+  li {
+    margin-bottom: 4pt;
+  }
+  .chapter-header {
+    text-align: center;
+    margin-bottom: 20pt;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10pt;
+  }
+  .toc-entry {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4pt;
+  }
+  .toc-chapter {
+    font-weight: bold;
+    margin-top: 10pt;
+  }
+  .toc-section {
+    padding-left: 20pt;
+  }
+  .page-num {
+    float: right;
+  }
+  .figure-caption {
+    text-align: center;
+    font-style: italic;
+    margin-top: 4pt;
+    margin-bottom: 12pt;
+  }
+  .table-caption {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 4pt;
+  }
+  .center { text-align: center; }
+  hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 16pt 0;
+  }
+  .entity-block {
+    background: #f9f9f9;
+    border-left: 3px solid #333;
+    padding: 8pt 12pt;
+    margin: 8pt 0;
+    font-family: 'Courier New', monospace;
+    font-size: 10pt;
+  }
+  .section-note {
+    background: #fffbe6;
+    border-left: 3px solid #f0c040;
+    padding: 6pt 12pt;
+    margin: 8pt 0;
+    font-size: 11pt;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ PAGE 1 — TITLE PAGE ═══════════════════════════════════ -->
+<div class="page">
+  <div class="title-page">
+    <p class="bold" style="font-size:14pt; margin-bottom:40pt;">
+      [University Logo Here]
+    </p>
+
+    <h1>Onushiddhanto (অনুসিদ্ধান্ত)<br>
+    — A Bangla-Language Logical Problem-Solving<br>Platform for Bangladeshi Students —</h1>
+
+    <p class="italic" style="margin-top:30pt; margin-bottom:6pt;">
+      A research project submitted in partial fulfillment of the requirements for the degree of
+    </p>
+    <p class="bold">Bachelor of Science (Engineering) in Computer Science and Engineering</p>
+
+    <p class="bold" style="margin-top:30pt;">Submitted By</p>
+    <p class="bold">[Student Name 1]</p>
+    <p>[Student ID 1]</p>
+    <p class="bold">[Student Name 2]</p>
+    <p>[Student ID 2]</p>
+
+    <p class="bold" style="margin-top:30pt;">Supervised By</p>
+    <p class="bold">[Supervisor Name]</p>
+    <p>[Title]</p>
+
+    <p class="bold" style="margin-top:40pt;">Department of Computer Science and Engineering</p>
+    <p class="bold">[University Name]</p>
+    <p class="bold">[Address, Country]</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ PAGE 2 — APPROVAL ═══════════════════════════════════ -->
+<div class="page">
+  <h1>Approval</h1>
+  <p>
+    The Research Project Report about developing "<span class="bold">Onushiddhanto (অনুসিদ্ধান্ত) — A Bangla-Language Logical Problem-Solving Platform for Bangladeshi Students</span>" submitted by [Student Name 1] (ID: [ID1]) and [Student Name 2] (ID: [ID2]) to the Department of Computer Science and Engineering, [University Name], [Address], Bangladesh, has been accepted as satisfactory for the partial fulfillment of the requirements for the degree of Bachelor of Science (Engineering) in Computer Science and Engineering and approved as to its style and contents.
+  </p>
+
+  <p class="bold" style="margin-top:40pt;">Board of Examiners:</p>
+  <p>1. ........................................................ (Supervisor)</p>
+  <p>2. ........................................................ (Examiner)</p>
+  <p>3. ........................................................ (Examiner)</p>
+</div>
+
+<!-- ═══════════════════════════════════ PAGE 3 — DECLARATION ═══════════════════════════════════ -->
+<div class="page">
+  <h1>Declaration</h1>
+  <p>
+    Hereby, we declare that the project development work, overseen by [Supervisor Name], [Title], Department of Computer Science and Engineering, [University Name], [Address], Bangladesh, has been completed. Furthermore, we affirm that no portion of this project has been or will be submitted for consideration for another degree elsewhere.
+  </p>
+
+  <br><br>
+  <table style="border:none; width:100%;">
+    <tr>
+      <td style="border:none; width:50%; vertical-align:top;">
+        <p>....................................<br>
+        <span class="bold">[Supervisor Name]</span><br>
+        [Title]<br>
+        Dept. of CSE<br>
+        <span class="bold">Supervisor</span></p>
+      </td>
+      <td style="border:none; width:50%; vertical-align:top;">
+        <p>....................................<br>
+        [Student Name 1] ([ID1])<br><br>
+        ....................................<br>
+        [Student Name 2] ([ID2])<br>
+        <span class="bold">Candidates</span></p>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════ PAGE 4 — ACKNOWLEDGEMENT ═══════════════════════════════════ -->
+<div class="page">
+  <h1>Acknowledgement</h1>
+  <p>
+    Above all, we are thankful to God for providing us with the wisdom, drive, and endurance necessary to successfully finish the project. We would like to extend our sincerest thanks to our project supervisor, [Supervisor Name], [Title] in the Department of Computer Science and Engineering at [University Name]. His/Her guidance, expertise, and continuous support have been instrumental in the success of this project.
+  </p>
+  <p>
+    We also want to express our gratitude to our team members for their commitment, diligence, and cooperation during the whole development process. We express our gratitude to all of the volunteers — especially the school and college students who participated in beta testing — for their time and insightful comments throughout the testing and assessment process. Their advice and insights have been very helpful in improving and honing the application.
+  </p>
+  <p>
+    We would like to particularly acknowledge the need that inspired this work: the lack of Bangla-language resources for logical reasoning and problem-solving, which leaves millions of Bangladeshi students at a disadvantage. We hope this platform, Onushiddhanto, takes a meaningful step toward bridging that gap.
+  </p>
+  <p>
+    Finally, we would like to thank our loved ones, families, and friends for their steadfast encouragement and support. Throughout this journey, their faith in us has served as a constant source of inspiration. We sincerely appreciate all of your wonderful help and contributions.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════ PAGE 5 — ABSTRACT ═══════════════════════════════════ -->
+<div class="page">
+  <h1>Abstract</h1>
+  <p>
+    Bangladeshi secondary and higher secondary school students (Classes 6–12) face a significant barrier in accessing competitive-level logical problem-solving resources: almost all such platforms operate exclusively in English and assume programming knowledge, leaving millions of students unable to participate. Onushiddhanto (অনুসিদ্ধান্ত, meaning "Conclusion" or "Deduction" in Bangla) is a full-stack, web-based educational platform that confronts this problem directly by providing a complete competitive-programming-style experience — problem solving, rating, contests, and performance analytics — entirely in the Bangla language and without requiring any programming background from its users.
+  </p>
+  <p>
+    The platform is built on a Spring Boot 3.4.1 (Java 21) backend with a PostgreSQL 16 database and a Next.js 14 (React 18) frontend. Problems are organized into five Bangla-labeled categories: Mathematical Logic, Geometric Analysis, Algorithmic Thinking, Data Interpretation, and Mental Ability. Each problem carries a Codeforces-style numeric difficulty rating (800–1900) and belongs to one of two types: Multiple-Choice (MCQ) or Short Answer. A modified Elo algorithm governs practice-mode rating within each category, while a Codeforces-inspired rating engine recalculates participants' overall ratings after each contest ends, rewarding both accuracy and solve speed.
+  </p>
+  <p>
+    The system enforces security at multiple layers: JWT-based authentication with 15-minute access tokens and 7-day rotating refresh tokens, BCrypt password hashing at strength 12, Bucket4j rate limiting (10 logins/minute per IP, 5 submissions/minute per user), and role-based access control across three roles (ADMIN, PROBLEM_SETTER, STUDENT). Eight in-process Caffeine caches with TTLs of 2–10 minutes ensure fast response times without an external cache server. A background scheduler automatically transitions contest states (DRAFT → SCHEDULED → LIVE → ENDED → RATED) without human intervention.
+  </p>
+  <p>
+    The result is a working, end-to-end educational competitive platform that demonstrates how a rating-based, gamified learning environment can be built for a regional language audience, and serves as a model for localized educational technology in similar underserved contexts.
+  </p>
+  <p><span class="bold">Keywords:</span> Bangla, educational platform, logical reasoning, Elo rating, competitive programming, Next.js, Spring Boot, JWT, PostgreSQL, rate limiting, contest management.</p>
+</div>
+
+<!-- ═══════════════════════════════════ PAGE 6 — TABLE OF CONTENTS ═══════════════════════════════════ -->
+<div class="page">
+  <h1>Table of Contents</h1>
+
+  <div class="toc-entry toc-chapter"><span>Chapter 1 — Introduction</span><span>1</span></div>
+  <div class="toc-entry toc-section"><span>1.1 Project Definition</span><span>1</span></div>
+  <div class="toc-entry toc-section"><span>1.2 Motivation</span><span>1</span></div>
+  <div class="toc-entry toc-section"><span>1.3 Objective</span><span>2</span></div>
+  <div class="toc-entry toc-section"><span>1.4 Related Work</span><span>3</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>Chapter 2 — Methodology and Requirement Analysis</span><span>4</span></div>
+  <div class="toc-entry toc-section"><span>2.1 Project Definition</span><span>4</span></div>
+  <div class="toc-entry toc-section"><span>2.2 Project Purpose</span><span>4</span></div>
+  <div class="toc-entry toc-section"><span>2.3 Project Scope</span><span>4</span></div>
+  <div class="toc-entry toc-section"><span>2.4 Requirements</span><span>5</span></div>
+  <div class="toc-entry toc-section"><span>2.5 System Analysis</span><span>6</span></div>
+  <div class="toc-entry toc-section"><span>2.6 Analysis Model</span><span>6</span></div>
+  <div class="toc-entry toc-section"><span>2.7 Graphical User Interface</span><span>7</span></div>
+  <div class="toc-entry toc-section"><span>2.8 Number of Modules</span><span>7</span></div>
+  <div class="toc-entry toc-section"><span>2.9 System Planning</span><span>8</span></div>
+  <div class="toc-entry toc-section"><span>2.10 Feasibility Study</span><span>8</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>Chapter 3 — Project Design</span><span>10</span></div>
+  <div class="toc-entry toc-section"><span>3.1 Design Specification</span><span>10</span></div>
+  <div class="toc-entry toc-section"><span>3.2 Class Diagram</span><span>10</span></div>
+  <div class="toc-entry toc-section"><span>3.3 Flow Chart / Data Flow Diagram</span><span>11</span></div>
+  <div class="toc-entry toc-section"><span>3.4 ER Diagram</span><span>12</span></div>
+  <div class="toc-entry toc-section"><span>3.5 Use Case Diagram</span><span>13</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>Chapter 4 — Technical Tools</span><span>14</span></div>
+  <div class="toc-entry toc-section"><span>4.1 Development Environment</span><span>14</span></div>
+  <div class="toc-entry toc-section"><span>4.2 Java and Spring Boot</span><span>14</span></div>
+  <div class="toc-entry toc-section"><span>4.3 Next.js and React</span><span>15</span></div>
+  <div class="toc-entry toc-section"><span>4.4 PostgreSQL</span><span>15</span></div>
+  <div class="toc-entry toc-section"><span>4.5 Supporting Libraries</span><span>16</span></div>
+  <div class="toc-entry toc-section"><span>4.6 Languages</span><span>17</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>Chapter 5 — Testing, Security and Maintenance</span><span>18</span></div>
+  <div class="toc-entry toc-section"><span>5.1 Testing Methodology</span><span>18</span></div>
+  <div class="toc-entry toc-section"><span>5.2 Black Box Testing</span><span>18</span></div>
+  <div class="toc-entry toc-section"><span>5.3 White Box Testing</span><span>19</span></div>
+  <div class="toc-entry toc-section"><span>5.4 Security</span><span>19</span></div>
+  <div class="toc-entry toc-section"><span>5.5 Maintenance</span><span>21</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>Chapter 6 — Project Features and Functionalities</span><span>22</span></div>
+  <div class="toc-entry toc-section"><span>6.1 Authentication and Access Control</span><span>22</span></div>
+  <div class="toc-entry toc-section"><span>6.2 Problem Browsing and Solving</span><span>22</span></div>
+  <div class="toc-entry toc-section"><span>6.3 Rating System</span><span>23</span></div>
+  <div class="toc-entry toc-section"><span>6.4 Contest System</span><span>24</span></div>
+  <div class="toc-entry toc-section"><span>6.5 Student Dashboard</span><span>25</span></div>
+  <div class="toc-entry toc-section"><span>6.6 Leaderboard</span><span>26</span></div>
+  <div class="toc-entry toc-section"><span>6.7 Profile Management</span><span>26</span></div>
+  <div class="toc-entry toc-section"><span>6.8 Admin Panel</span><span>27</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>Chapter 7 — Limitations, Future Work and Conclusion</span><span>28</span></div>
+  <div class="toc-entry toc-section"><span>7.1 Limitations</span><span>28</span></div>
+  <div class="toc-entry toc-section"><span>7.2 Future Work</span><span>28</span></div>
+  <div class="toc-entry toc-section"><span>7.3 Conclusion</span><span>29</span></div>
+
+  <div class="toc-entry toc-chapter" style="margin-top:10pt;"><span>References</span><span>30</span></div>
+
+  <br>
+  <h2>List of Figures</h2>
+  <div class="toc-entry"><span>Figure 1: System Architecture Diagram</span><span>6</span></div>
+  <div class="toc-entry"><span>Figure 2: Class Diagram (Core Entities)</span><span>10</span></div>
+  <div class="toc-entry"><span>Figure 3: Data Flow Diagram (Request-Response Lifecycle)</span><span>11</span></div>
+  <div class="toc-entry"><span>Figure 4: ER Diagram</span><span>12</span></div>
+  <div class="toc-entry"><span>Figure 5: Use Case Diagram</span><span>13</span></div>
+  <div class="toc-entry"><span>Figure 6: Contest Lifecycle State Machine</span><span>24</span></div>
+  <div class="toc-entry"><span>Figure 7: Student Dashboard</span><span>25</span></div>
+  <div class="toc-entry"><span>Figure 8: Problem List Page</span><span>22</span></div>
+  <div class="toc-entry"><span>Figure 9: Problem Solving Page (MCQ)</span><span>23</span></div>
+  <div class="toc-entry"><span>Figure 10: Contest Page with Live Leaderboard</span><span>24</span></div>
+  <div class="toc-entry"><span>Figure 11: Admin Problem Management</span><span>27</span></div>
+  <div class="toc-entry"><span>Figure 12: Global Leaderboard</span><span>26</span></div>
+
+  <br>
+  <h2>List of Tables</h2>
+  <div class="toc-entry"><span>Table 1: System Comparison</span><span>3</span></div>
+  <div class="toc-entry"><span>Table 2: Related Work</span><span>3</span></div>
+  <div class="toc-entry"><span>Table 3: System Requirements</span><span>5</span></div>
+  <div class="toc-entry"><span>Table 4: Problem Categories</span><span>9</span></div>
+  <div class="toc-entry"><span>Table 5: Difficulty Levels and Ratings</span><span>9</span></div>
+  <div class="toc-entry"><span>Table 6: REST API Endpoints</span><span>15</span></div>
+  <div class="toc-entry"><span>Table 7: Cache Configuration</span><span>17</span></div>
+  <div class="toc-entry"><span>Table 8: Rate Limiting Configuration</span><span>20</span></div>
+  <div class="toc-entry"><span>Table 9: Software Maintenance Types</span><span>21</span></div>
+  <div class="toc-entry"><span>Table 10: Backend Dependencies</span><span>16</span></div>
+  <div class="toc-entry"><span>Table 11: Frontend Dependencies</span><span>16</span></div>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 1 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 1<br>Introduction</h1>
+  </div>
+
+  <h2>1.1 Project Definition</h2>
+  <p>
+    Onushiddhanto (অনুসিদ্ধান্ত) is a full-stack, web-based educational platform designed to provide Bangladeshi secondary and higher secondary school students (Classes 6–12) with a competitive problem-solving environment completely in the Bangla language. The platform hosts logical reasoning problems across five knowledge domains — Mathematical Logic, Geometric Analysis, Algorithmic Thinking, Data Interpretation, and Mental Ability — and rates students using a modified Elo algorithm inspired by competitive programming systems such as Codeforces.
+  </p>
+  <p>
+    Unlike conventional programming judges, Onushiddhanto does not require its users to write any code. Problems are of two types: Multiple-Choice Questions (MCQ) with four Bangla-language options, and Short-Answer questions expecting a text or numeric answer. This design makes the platform accessible to students without any programming background while still providing the engagement, challenge, and progress-tracking features of a full competitive platform.
+  </p>
+  <p>
+    The platform supports two modes of participation: Practice Mode, where students solve individual published problems and earn category-specific sub-ratings; and Contest Mode, where students compete in timed events against peers and earn changes to their overall rating. A background scheduler automatically manages the full contest lifecycle from draft creation to final rating calculation.
+  </p>
+
+  <h2>1.2 Motivation</h2>
+  <p>
+    Competitive problem-solving has proven to be an effective method for developing logical reasoning, pattern recognition, and analytical skills in students. Platforms such as Codeforces, LeetCode, and HackerRank have transformed how millions of students worldwide engage with these skills. Yet all of these platforms operate exclusively in English and are oriented toward computer programming, creating two insurmountable barriers for the vast majority of Bangladeshi school students:
+  </p>
+  <ul>
+    <li><span class="bold">Language Barrier:</span> The majority of Bangladesh's secondary school students are not fluent English readers. Complex problem statements in English demand language skills rather than logical skills, which defeats the purpose of testing reasoning ability.</li>
+    <li><span class="bold">Programming Barrier:</span> Existing platforms require writing code in languages like C++, Python, or Java. Students who have not studied programming have no access to these tools, even when their logical reasoning abilities are strong.</li>
+  </ul>
+  <p>
+    The National Curriculum and Textbook Board (NCTB) of Bangladesh includes logical reasoning topics in school mathematics and general knowledge textbooks, but there is no interactive platform to practice and reinforce those skills in Bangla. Students who wish to prepare for competitive examinations (SSC, HSC, Bangladesh Mathematical Olympiad, Science Olympiads) must rely on offline practice books with no feedback, no adaptive difficulty, and no progress tracking.
+  </p>
+  <p>
+    Our motivation is to confront these barriers directly: to build a platform that presents problems entirely in Bangla, requires no programming knowledge, and still delivers the full competitive experience — ratings, contests, leaderboards, performance analytics — that motivates sustained engagement. The comparison below illustrates the gap the platform fills:
+  </p>
+
+  <p class="table-caption">Table 1: System Comparison</p>
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>Existing Platforms (Codeforces, etc.)</th>
+      <th>Onushiddhanto (Proposed)</th>
+    </tr>
+    <tr>
+      <td>Language</td>
+      <td>English only</td>
+      <td>Bangla throughout</td>
+    </tr>
+    <tr>
+      <td>Problem type</td>
+      <td>Coding problems</td>
+      <td>MCQ and Short-Answer (no code)</td>
+    </tr>
+    <tr>
+      <td>Target audience</td>
+      <td>University / professional</td>
+      <td>Class 6–12 students</td>
+    </tr>
+    <tr>
+      <td>Rating system</td>
+      <td>Overall only</td>
+      <td>Overall + per-category sub-ratings</td>
+    </tr>
+    <tr>
+      <td>Self-hostable</td>
+      <td>No</td>
+      <td>Yes (Docker, free tiers)</td>
+    </tr>
+    <tr>
+      <td>Cost</td>
+      <td>Free / subscription</td>
+      <td>Free (self-hosted)</td>
+    </tr>
+    <tr>
+      <td>Account lockout</td>
+      <td>Varies</td>
+      <td>Yes (5 failed attempts)</td>
+    </tr>
+    <tr>
+      <td>Bangla typography</td>
+      <td>None</td>
+      <td>Noto Sans Bengali throughout</td>
+    </tr>
+  </table>
+
+  <h2>1.3 Objective</h2>
+  <p>The objectives of this project are as follows:</p>
+  <ul>
+    <li><span class="bold">Language-first design:</span> Deliver all problem content, UI labels, and explanations in Bangla so that English proficiency is never a prerequisite.</li>
+    <li><span class="bold">Inclusive problem format:</span> Support both MCQ and Short-Answer problem types so that students without coding experience can participate fully.</li>
+    <li><span class="bold">Adaptive rating system:</span> Implement a modified Elo algorithm that maintains a per-category sub-rating and an overall rating, reflecting both breadth and depth of a student's abilities.</li>
+    <li><span class="bold">Live contest engine:</span> Provide timed contests with an automated lifecycle, real-time leaderboard, and Codeforces-style post-contest rating recalculation.</li>
+    <li><span class="bold">Personalized recommendations:</span> Suggest problems matched to a student's current rating and weakest categories, guiding them toward targeted improvement.</li>
+    <li><span class="bold">Secure and scalable infrastructure:</span> Implement JWT authentication with token rotation, Bucket4j rate limiting, BCrypt password hashing, and role-based access control (ADMIN, PROBLEM_SETTER, STUDENT).</li>
+    <li><span class="bold">Performance analytics:</span> Provide students with a rich dashboard showing rating history (6-month graph), activity heatmap, category breakdown, accuracy, and weak-topic identification.</li>
+    <li><span class="bold">Maintainability:</span> Build on a clean layered architecture with a modular codebase, in-process caching, and container-ready deployment configuration.</li>
+  </ul>
+
+  <h2>1.4 Related Work</h2>
+  <p>Several competitive programming and educational platforms exist. The table below compares key systems with the proposed platform:</p>
+
+  <p class="table-caption">Table 2: Related Work Comparison</p>
+  <table>
+    <tr>
+      <th>Features</th>
+      <th>Codeforces [1]</th>
+      <th>Khan Academy [2]</th>
+      <th>Shiksha.com [3]</th>
+      <th>Onushiddhanto (Proposed)</th>
+    </tr>
+    <tr>
+      <td>Language</td>
+      <td>English</td>
+      <td>English + some regional</td>
+      <td>Hindi/English</td>
+      <td>Bangla</td>
+    </tr>
+    <tr>
+      <td>Problem format</td>
+      <td>Code only</td>
+      <td>Multiple types</td>
+      <td>MCQ</td>
+      <td>MCQ + Short Answer</td>
+    </tr>
+    <tr>
+      <td>Rating/Ranking</td>
+      <td>Elo (overall)</td>
+      <td>Mastery points</td>
+      <td>Score only</td>
+      <td>Elo (overall + per-category)</td>
+    </tr>
+    <tr>
+      <td>Live contests</td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Bangla UI</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Target: Class 6-12</td>
+      <td>No</td>
+      <td>Partial</td>
+      <td>Partial</td>
+      <td>Yes (primary focus)</td>
+    </tr>
+    <tr>
+      <td>Self-hostable</td>
+      <td>No</td>
+      <td>No</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Open-source</td>
+      <td>No</td>
+      <td>Partially</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+  </table>
+
+  <p>
+    Codeforces is the gold standard for competitive programming but is entirely in English and requires coding expertise. Khan Academy offers broad educational content but lacks a competitive rating system and Bangla support. No existing platform combines Bangla language support, a competitive rating engine, live timed contests, and a design targeting school-age students without programming prerequisites. Onushiddhanto fills this gap.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 2 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 2<br>Methodology and Requirement Analysis</h1>
+  </div>
+
+  <h2>2.1 Project Definition</h2>
+  <p>
+    The project aims to develop and implement a full-stack web application that delivers a Bangla-language logical problem-solving platform with competitive rating, timed contests, and detailed performance analytics. By leveraging a modular Java/Spring Boot backend and a Next.js frontend, the application addresses the key challenges faced by Bangladeshi school students: the absence of Bangla-language competitive problem-solving resources and the consequent barrier to developing logical reasoning skills in a structured, measurable way.
+  </p>
+
+  <h2>2.2 Project Purpose</h2>
+  <p>
+    This research project aims to develop a software platform that improves how Bangladeshi school students engage with logical problem-solving. The web application automates everyday educational tasks such as problem recommendation, answer verification, rating calculation, and contest management. This frees students from passive book-based practice and provides immediate, personalized feedback. Because it is a web application, it is accessible from any device with an internet connection and a browser, ensuring access regardless of a student's geographic location or device type.
+  </p>
+  <p>
+    Crucially, the platform is designed so that all content — problem statements, answer options, explanations, and UI elements — is presented in Bangla, using the Noto Sans Bengali typeface for consistent typography. This ensures that the platform is genuinely usable for students whose primary language is Bangla, rather than one that merely translates English content on demand.
+  </p>
+
+  <h2>2.3 Project Scope</h2>
+  <p>The following features are within the scope of this project:</p>
+  <ul>
+    <li><span class="bold">Authentication and Registration:</span> Students register with name, email, password, grade, and institution. Users authenticate with email and password to receive a JWT access token (15 minutes) and a refresh token (7 days, stored in DB). Three roles exist: ADMIN, PROBLEM_SETTER, and STUDENT.</li>
+    <li><span class="bold">Problems:</span> Published problems (MCQ or Short Answer) can be browsed and filtered by category, difficulty, and type. Each problem carries a Bangla title, Bangla question text, and optionally a Bangla explanation. For MCQ, four Bangla-language options are stored.</li>
+    <li><span class="bold">Practice Submissions:</span> Students submit answers to practice problems and receive instant verdicts (CORRECT / WRONG). Correct answers update the student's category sub-rating using a modified Elo formula. Wrong answers apply a fixed penalty of -10 rating points to the relevant category.</li>
+    <li><span class="bold">Contests:</span> Timed events with multiple problems, managed through a lifecycle (DRAFT → SCHEDULED → LIVE → ENDED → RATED). Students register explicitly before the contest starts. Submissions during a LIVE contest are stored but do not affect rating until the contest is RATED.</li>
+    <li><span class="bold">Rating Engine:</span> A Codeforces-inspired algorithm runs post-contest to recalculate overall ratings. Scores are computed from solved-problem ratings and time bonuses, then participants are ranked and Elo deltas are calculated.</li>
+    <li><span class="bold">Student Dashboard:</span> A comprehensive landing page showing: overall rating, global rank, solving streak, recent submissions, category breakdown, 6-month rating history graph, activity heatmap, and personalized recommendations.</li>
+    <li><span class="bold">Global Leaderboard:</span> Ranking of students by overall rating (paginated). Per-category leaderboards rank students by category sub-rating.</li>
+    <li><span class="bold">Profile:</span> Every user has a public profile showing their rating, solve count, contest participation, and bio. Users can edit their own profile (username, grade, institution, bio).</li>
+    <li><span class="bold">Admin Panel:</span> Admins manage problems (create, update, publish, delete) and contests (create, add problems, schedule, cancel). Problem setters can create and edit their own problems.</li>
+    <li><span class="bold">Recommendations:</span> The system suggests 5–10 problems per session based on the student's overall rating and weakest category, drawn from unsolved published problems in an appropriate difficulty band.</li>
+  </ul>
+
+  <h2>2.4 Requirements</h2>
+  <p>System requirements are organized into project, software, and hardware dimensions:</p>
+
+  <p class="table-caption">Table 3: System Requirements</p>
+  <table>
+    <tr>
+      <th>Project Requirements</th>
+      <th>Software Requirements</th>
+      <th>Hardware Requirements</th>
+    </tr>
+    <tr>
+      <td>Complete design diagrams (class, ER, data flow, use case)</td>
+      <td>Backend: Java 21 + Spring Boot 3.4.1 + Maven 3.9</td>
+      <td>CPU: dual-core or better</td>
+    </tr>
+    <tr>
+      <td>Complete source code for frontend and backend</td>
+      <td>Database: PostgreSQL 16</td>
+      <td>RAM: 4 GB or higher (8 GB recommended for local development)</td>
+    </tr>
+    <tr>
+      <td>Database schema initialization scripts (schema.sql, data.sql)</td>
+      <td>Frontend: Next.js 14 (React 18) + TypeScript 5 + Tailwind CSS 3</td>
+      <td>Storage: Sufficient for database and build artifacts</td>
+    </tr>
+    <tr>
+      <td>Containerized local deployment (Docker, Docker Compose)</td>
+      <td>Security: Spring Security 6 + jjwt 0.12.6 + Bucket4j 8.10.1</td>
+      <td>Network: Internet access for clients and cloud deployment</td>
+    </tr>
+    <tr>
+      <td>Cloud deployment readiness (Render, Koyeb, Neon)</td>
+      <td>Tooling: Maven Wrapper, pnpm/npm, Docker Compose</td>
+      <td>Display: 1024×768 minimum resolution (responsive design)</td>
+    </tr>
+  </table>
+
+  <h2>2.5 System Analysis</h2>
+  <p>
+    Onushiddhanto follows a classic client-server three-layer architecture. The client is a Next.js 14 single-page application rendered in the browser that communicates with the backend exclusively via REST API calls over HTTP/HTTPS. The server is a Spring Boot application exposing a REST API, enforcing authentication and authorization, executing business logic, and persisting data to PostgreSQL via Hibernate/JPA. The database layer uses PostgreSQL 16 with strategic indexes and an initialization-based migration approach (schema.sql and data.sql).
+  </p>
+  <p>
+    A key analysis concern was performance under concurrent usage. Because a school-level event can send hundreds of students to the platform simultaneously, the system is designed with in-process Caffeine caching (8 named caches, TTL 2–10 minutes), connection pooling via HikariCP, and paginated API responses to handle spikes gracefully without an external cache server.
+  </p>
+
+  <h2>2.6 Analysis Model</h2>
+  <p>
+    For this project, the Agile model was adopted. The Agile model is an iterative software-development approach in which work is divided into smaller increments, or iterations, that do not require long-term up-front planning. Each iteration produces a working slice of the system. The delivery was organized into five phases:
+  </p>
+  <ul>
+    <li><span class="bold">Phase 1 — Authentication &amp; Security:</span> JWT auth, RBAC, rate limiting, account lockout.</li>
+    <li><span class="bold">Phase 2 — Problem Management:</span> MCQ and Short-Answer problem creation, publication workflow, category and difficulty classification.</li>
+    <li><span class="bold">Phase 3 — Submission System:</span> Practice submissions, instant verdict, Elo-based category rating updates, rating history.</li>
+    <li><span class="bold">Phase 4 — Contest Engine:</span> Contest lifecycle, registration, LIVE submissions, post-contest Codeforces-style rating calculation, automatic scheduling.</li>
+    <li><span class="bold">Phase 5 — Dashboard &amp; Leaderboards:</span> Student dashboard, global leaderboard, category leaderboards, public profiles, recommendations, weak-topic analysis.</li>
+  </ul>
+
+  <h2>2.7 Graphical User Interface</h2>
+  <p>
+    The platform's web interface is designed to be clean, modern, and fully Bangla-readable. It is built with Next.js 14's App Router, using the shadcn/ui component library on top of Tailwind CSS 3. The primary typeface is Noto Sans Bengali (loaded via @fontsource/noto-sans-bengali), which provides a complete, legible Bangla character set suitable for problem statements and UI labels alike. The layout is responsive, adapting from mobile (375px) to desktop (1920px) without horizontal scrolling.
+  </p>
+  <p>
+    Color is used semantically: difficulty ratings use a green-to-red spectrum (beginner = green, expert = red); verdict colors are green (CORRECT), red (WRONG), and gray (SKIPPED). Contest status badges (LIVE, UPCOMING, ENDED) use distinct accent colors for quick visual recognition.
+  </p>
+
+  <h2>2.8 Number of Modules</h2>
+  <p>The application is organized into the following functional modules. Every authenticated action is automatically scoped to the signed-in user's role and permissions.</p>
+
+  <h3>2.8.1 Student Modules</h3>
+  <ul>
+    <li>Registration and login (email + password; optional Bangla display name)</li>
+    <li>Browse and filter published problems</li>
+    <li>Solve problems in Practice Mode (instant verdict + rating update)</li>
+    <li>View past submissions and per-problem history</li>
+    <li>Register for and participate in contests</li>
+    <li>View live contest leaderboard</li>
+    <li>View personal dashboard (rating, rank, activity, recommendations)</li>
+    <li>View global and category leaderboards</li>
+    <li>View and edit own profile</li>
+    <li>View other users' public profiles</li>
+  </ul>
+
+  <h3>2.8.2 Admin / Problem Setter Modules</h3>
+  <ul>
+    <li>Manage problems: create (DRAFT), edit, publish, delete</li>
+    <li>Manage problem options (MCQ) within the problem editor</li>
+    <li>Manage contests: create, add problems, set schedule, cancel</li>
+    <li>Trigger manual rating calculation (if scheduler failed)</li>
+    <li>View contest statistics and participant standings</li>
+    <li>View admin overview dashboard (problem count, contest count, user stats)</li>
+    <li>Problem setters are restricted to their own problems; admins have full access</li>
+  </ul>
+
+  <h2>2.9 System Planning</h2>
+  <p>
+    Planning began by defining objectives, analyzing requirements, and prioritizing features by importance and risk. The authentication and security layer was built first because all other features depend on it. The rating system — specifically the Elo calculation — was identified as the highest-complexity component and was designed and tested separately before being integrated into the submission and contest flows. The contest scheduler, which transitions contest states automatically, was the highest-risk operational component because a failure could leave a contest stuck in the LIVE state; it was wrapped in per-contest error handling so that one failing contest does not block others.
+  </p>
+
+  <h2>2.10 Feasibility Study</h2>
+  <p>The feasibility study examines the project from four angles:</p>
+
+  <h3>2.10.1 Technology and System Feasibility</h3>
+  <p>
+    All required technologies — Java 21, Spring Boot 3.4.1, PostgreSQL 16, Next.js 14 — are mature, well-documented, and freely available. Bucket4j provides production-grade rate limiting as a library. Caffeine provides high-performance in-process caching without an external Redis dependency. The team's familiarity with these technologies, combined with strong community support, confirms technical feasibility.
+  </p>
+
+  <h3>2.10.2 Operational Feasibility</h3>
+  <p>
+    The platform is operationally feasible because it directly addresses the daily needs of Bangladeshi school students through a browser-accessible web application requiring no installation. Teachers and problem setters can add content without writing code. The automated contest lifecycle and rating engine reduce operational burden on administrators.
+  </p>
+
+  <h3>2.10.3 Economic Feasibility</h3>
+  <p>
+    The entire technology stack is free and open-source: there are no licensing fees for Java, Spring Boot, PostgreSQL, Next.js, or any supporting library. Production hosting is available on free tiers (Render, Koyeb, Neon) with zero ongoing cost for a student project. A cost-benefit analysis strongly favors the project.
+  </p>
+
+  <h3>2.10.4 Technical Feasibility</h3>
+  <p>
+    A JVM runtime, PostgreSQL, Node.js for the frontend toolchain, and Docker for local infrastructure are all readily available. The application's modular architecture enables independent development of frontend and backend. Container-based deployment reduces environment-related failure risk.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 3 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 3<br>Project Design</h1>
+  </div>
+
+  <h2>3.1 Design Specification</h2>
+  <p>
+    Onushiddhanto is designed with a clean three-tier architecture: presentation tier (Next.js frontend), application tier (Spring Boot REST API), and data tier (PostgreSQL). The backend follows a layered pattern: Controller → Service → Repository, each layer with distinct responsibilities. DTOs (Data Transfer Objects) decouple the API surface from internal entity structures. MapStruct generates compile-time DTO mappers, eliminating reflection-based mapping overhead. Lombok reduces boilerplate (getters, setters, builders, constructors) without runtime cost.
+  </p>
+
+  <h2>3.2 Class Diagram</h2>
+  <p>
+    The core domain classes of Onushiddhanto are described below. The class diagram illustrates the structure and relationships among the principal entities. Each entity that belongs to a user carries a reference to the User entity, and every write is audited automatically via Spring Data JPA Auditing (createdAt, updatedAt fields populated by the framework).
+  </p>
+
+  <p class="section-note">Note: Please insert the Class Diagram image here (export from a UML tool such as draw.io, PlantUML, or Lucidchart showing the entities: User, StudentProfile, Problem, ProblemOption, Contest, ContestProblem, ContestRegistration, Submission, CategoryRating, RatingHistory, RefreshToken).</p>
+  <p class="figure-caption">Figure 2: Class Diagram (Core Entities)</p>
+
+  <p>Key relationships:</p>
+  <ul>
+    <li><span class="bold">User — StudentProfile:</span> One-to-One. A STUDENT role user has exactly one StudentProfile holding aggregate statistics.</li>
+    <li><span class="bold">User — Problem:</span> One-to-Many. A user with ADMIN or PROBLEM_SETTER role creates many problems.</li>
+    <li><span class="bold">Problem — ProblemOption:</span> One-to-Many. Each MCQ problem has exactly 4 options (A, B, C, D) with Bangla text.</li>
+    <li><span class="bold">Contest — ContestProblem — Problem:</span> Many-to-Many (via ContestProblem join entity). A contest includes ordered problems with individual point values.</li>
+    <li><span class="bold">User — ContestRegistration — Contest:</span> Many-to-Many (via ContestRegistration). A student registers for a contest; a contest has many registrants.</li>
+    <li><span class="bold">User — Submission:</span> One-to-Many. A student makes many submissions (practice or contest).</li>
+    <li><span class="bold">Submission — Contest:</span> Many-to-One (nullable). Contest submissions reference the contest; practice submissions have contest = null.</li>
+    <li><span class="bold">User — CategoryRating:</span> One-to-Many. Each student has up to 5 CategoryRating records (one per category), with a unique constraint on (student_id, category).</li>
+    <li><span class="bold">User — RatingHistory:</span> One-to-Many. Every rating change (practice or contest) appends an immutable RatingHistory record.</li>
+    <li><span class="bold">User — RefreshToken:</span> One-to-Many. A user may have multiple refresh tokens (multi-device), but only unrevoked, unexpired ones are valid.</li>
+  </ul>
+
+  <h2>3.3 Data Flow Diagram</h2>
+  <p>
+    The data flow diagram below illustrates the end-to-end request lifecycle for a typical authenticated request. A student initiates an HTTPS request from the Next.js browser application, including a JWT access token in the Authorization header. The request is received by the Spring Boot REST Controller.
+  </p>
+  <p>
+    The JwtAuthenticationFilter intercepts the request before it reaches any controller method, validates the JWT signature and expiration, and populates the Spring Security SecurityContext with the user's identity and role. If the token is expired, the client refreshes it via the /api/auth/refresh endpoint before retrying. If the token is invalid or absent, the filter returns 401 Unauthorized.
+  </p>
+  <p>
+    Once the security context is populated, the RateLimitFilter (Bucket4j) checks the request rate. If the rate limit is exceeded, 429 Too Many Requests is returned. Otherwise the request proceeds to the Controller, which delegates to the Service layer. The Service applies business logic (e.g., calculating a rating delta, resolving a contest problem order), then queries the Repository layer. Repositories use Spring Data JPA with Hibernate, and some use JpaSpecificationExecutor for dynamic filter queries (e.g., problem search with multiple optional filters). Query results are returned through the service (optionally from a Caffeine cache) and serialized to JSON by the Controller.
+  </p>
+  <p>
+    For submission processing, the Service additionally triggers a rating update and appends a RatingHistory record within the same transaction. For contest state transitions, the ContestScheduler runs asynchronously every 60 seconds and transitions contests between states, ultimately triggering the RatingCalculationService to run post-contest Elo recalculation.
+  </p>
+
+  <p class="section-note">Note: Please insert the Data Flow Diagram image here, showing: Browser → REST Controller → JWT Filter → Rate Limit Filter → Service → Repository → PostgreSQL (with caching branch and scheduler side-channel).</p>
+  <p class="figure-caption">Figure 3: Data Flow Diagram (Request-Response Lifecycle)</p>
+
+  <h2>3.4 ER Diagram</h2>
+  <p>
+    The entity-relationship (ER) diagram illustrates the principal tables of Onushiddhanto and the foreign-key relationships between them. The following tables are present in the database:
+  </p>
+  <ul>
+    <li><span class="bold">users</span> — Central user table (id, email, username, password_hash, role, overall_rating, grade, institution, failed_login_attempts, account_locked_until)</li>
+    <li><span class="bold">student_profiles</span> — Aggregate stats (user_id FK, total_solved, total_submissions, contests_participated, avg_solve_time_seconds, bio)</li>
+    <li><span class="bold">problems</span> — Problem master table (title_bangla, question_bangla, explanation_bangla, category, difficulty, problem_type, difficulty_rating, correct_answer, created_by_id FK, status)</li>
+    <li><span class="bold">problem_options</span> — MCQ option rows (problem_id FK, option_key, option_text_bangla, is_correct)</li>
+    <li><span class="bold">contests</span> — Contest master (title, description_bangla, start_time, end_time, duration_minutes, status, created_by_id FK)</li>
+    <li><span class="bold">contest_problems</span> — Join table (contest_id FK, problem_id FK, problem_order, point_value)</li>
+    <li><span class="bold">contest_registrations</span> — Join table (contest_id FK, student_id FK, registered_at)</li>
+    <li><span class="bold">submissions</span> — Submission records (student_id FK, problem_id FK, contest_id FK nullable, submitted_answer, verdict, time_taken_seconds, rating_before, rating_after, rating_delta, is_practice)</li>
+    <li><span class="bold">category_ratings</span> — Per-category sub-ratings (student_id FK, category, rating)</li>
+    <li><span class="bold">rating_history</span> — Immutable audit log (student_id FK, submission_id FK nullable, contest_id FK nullable, rating_before, rating_after, rating_delta, category nullable, change_reason, recorded_at)</li>
+    <li><span class="bold">refresh_tokens</span> — Persisted refresh tokens (token, user_id FK, expires_at, revoked)</li>
+  </ul>
+
+  <p class="section-note">Note: Please insert the ER Diagram image here (create using draw.io or similar, showing all 11 tables and their relationships as described above).</p>
+  <p class="figure-caption">Figure 4: Entity-Relationship Diagram</p>
+
+  <h2>3.5 Use Case Diagram</h2>
+  <p>Three principal actors interact with the system: Student (authenticated), Admin/Problem Setter (content creators), and Guest (unauthenticated visitor). The following use cases are supported:</p>
+
+  <p><span class="bold">Guest:</span> View problem list, view public profile, view leaderboard, view contest list, register, login.</p>
+  <p><span class="bold">Student:</span> All Guest actions + solve practice problems, participate in contests, view dashboard, view own stats, edit profile, view rating history.</p>
+  <p><span class="bold">Admin:</span> All Student actions + create/edit/publish/delete problems, create/manage contests, schedule contests, manually trigger rating calculation.</p>
+  <p><span class="bold">Problem Setter:</span> Create/edit own problems (cannot publish — requires Admin).</p>
+  <p><span class="bold">Scheduler (system actor):</span> Transition contest states, trigger rating calculation after contest ends.</p>
+
+  <p class="section-note">Note: Please insert the Use Case Diagram image here.</p>
+  <p class="figure-caption">Figure 5: Use Case Diagram</p>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 4 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 4<br>Technical Tools</h1>
+  </div>
+
+  <h2>4.1 Development Environment</h2>
+  <p>
+    The project was developed using Visual Studio Code (VS Code) with the Extension Pack for Java and ESLint/TypeScript extensions. The backend was run with the Maven Wrapper (<code>./mvnw</code>), and the database was provisioned locally via Docker Compose. The frontend was run with <code>npm run dev</code> on Node.js 20. Git was used for version control with GitHub as the remote repository.
+  </p>
+
+  <h2>4.2 Java and Spring Boot</h2>
+  <p>
+    Java 21 (LTS) is the primary backend language. Java 21 introduces virtual threads (Project Loom), sealed classes, pattern matching for switch, and record patterns, though for this project the primary reason for choosing Java 21 is long-term support and Spring Boot 3 compatibility.
+  </p>
+  <p>
+    Spring Boot 3.4.1 is the application framework. It provides auto-configuration, an embedded Tomcat HTTP server, dependency injection (Spring IoC), and starters for the following modules used in this project:
+  </p>
+  <ul>
+    <li><span class="bold">spring-boot-starter-web:</span> REST controllers, embedded Tomcat, Jackson JSON serialization</li>
+    <li><span class="bold">spring-boot-starter-data-jpa:</span> Spring Data JPA, Hibernate ORM, HikariCP connection pool</li>
+    <li><span class="bold">spring-boot-starter-security:</span> Spring Security 6 filter chain, authentication providers, method security</li>
+    <li><span class="bold">spring-boot-starter-validation:</span> Bean Validation 3 (Hibernate Validator) for DTO validation</li>
+    <li><span class="bold">spring-boot-starter-cache:</span> Spring Cache abstraction over Caffeine</li>
+  </ul>
+
+  <h3>4.2.1 JWT Authentication (jjwt 0.12.6)</h3>
+  <p>
+    The <code>io.jsonwebtoken:jjwt-api:0.12.6</code> library (with <code>jjwt-impl</code> and <code>jjwt-jackson</code>) is used for JWT creation and validation. Access tokens are signed with HS256 using a configurable 256-bit secret key. Claims include: subject (userId), role, name, and expiration (15 minutes). The JwtService class encapsulates all token operations: generation, parsing, claim extraction, and expiration checking.
+  </p>
+
+  <h3>4.2.2 Rate Limiting (Bucket4j 8.10.1)</h3>
+  <p>
+    Bucket4j is a Java rate-limiting library based on the token-bucket algorithm. Three rate-limit buckets are configured:
+  </p>
+  <ul>
+    <li>Login endpoint: 10 requests/minute per IP address</li>
+    <li>Submission API: 5 requests/minute per authenticated user ID</li>
+    <li>General API: 100 requests/minute per IP address</li>
+  </ul>
+  <p>
+    Requests that exceed the limit receive HTTP 429 Too Many Requests with a Retry-After header indicating when the bucket will refill.
+  </p>
+
+  <h3>4.2.3 MapStruct 1.6.3</h3>
+  <p>
+    MapStruct is an annotation processor that generates type-safe, compile-time DTO mappers. Every entity-to-DTO and DTO-to-entity conversion is performed by a generated mapper class, avoiding reflection-based mapping (which is slower and less type-safe). A custom mapper (e.g., ProblemMapper) maps a Problem entity to a ProblemResponse DTO, including the nested options list.
+  </p>
+
+  <h3>4.2.4 Lombok</h3>
+  <p>
+    Project Lombok is an annotation processor that eliminates Java boilerplate. Annotations used: @Data (getters, setters, equals, hashCode, toString), @Builder (builder pattern), @NoArgsConstructor, @AllArgsConstructor, @Slf4j (logger). Lombok is compile-time only; no runtime dependency.
+  </p>
+
+  <h2>4.3 Next.js and React</h2>
+  <p>
+    Next.js 14 is a React-based full-stack web framework providing file-based routing (App Router), server-side rendering (SSR), static site generation (SSG), image optimization, and a built-in middleware system. The frontend of Onushiddhanto uses the App Router (not the legacy Pages Router), organizing routes into layout groups: <code>(auth)</code> for login/register, <code>(main)</code> for student pages, and <code>admin</code> for admin pages.
+  </p>
+  <p>
+    React 18's concurrent features (Suspense, transitions) are leveraged for smooth loading states. The project uses TypeScript 5 throughout, providing end-to-end type safety from API response types to component props.
+  </p>
+
+  <h3>4.3.1 shadcn/ui + Tailwind CSS 3</h3>
+  <p>
+    shadcn/ui provides unstyled but accessible component primitives (Button, Input, Dialog, Table, etc.) built on Radix UI. These are customized with Tailwind CSS utility classes. Tailwind CSS 3 is configured with a custom theme extending the default palette with brand colors and a Bengali font family.
+  </p>
+
+  <h3>4.3.2 State Management (Zustand 5.0.14)</h3>
+  <p>
+    Zustand is a minimal, hook-based state management library for React. The auth store persists the JWT access token, refresh token, and user info to localStorage and a cookie (for Next.js middleware route protection). The contest store holds transient UI state for the currently active contest view.
+  </p>
+
+  <h3>4.3.3 TanStack React Query 5.101.0</h3>
+  <p>
+    React Query manages server state: caching API responses, de-duplicating concurrent requests, automatically refetching stale data, and providing optimistic update support for mutations. All API calls (GET) use <code>useQuery</code>; all mutations (POST, PUT, DELETE) use <code>useMutation</code>.
+  </p>
+
+  <h3>4.3.4 Recharts 3.8.1</h3>
+  <p>
+    Recharts is a React charting library built on D3. It is used for: the 6-month overall and per-category rating history line chart on the student dashboard, and the 30-day activity bar chart (submission count per day). Charts are responsive (using ResponsiveContainer) and support tooltip hover interactions.
+  </p>
+
+  <h2>4.4 PostgreSQL 16</h2>
+  <p>
+    PostgreSQL 16 is the primary relational database. It is accessed through Hibernate/JPA via the PostgreSQL JDBC driver. Schema initialization is handled by Spring Boot's schema initialization mechanism: <code>schema.sql</code> is executed on application startup (<code>spring.sql.init.mode=always</code> in dev, <code>never</code> in prod after first run). Strategic indexes are defined in schema.sql for frequently queried columns:
+  </p>
+  <pre>
+CREATE INDEX IF NOT EXISTS idx_problems_category ON problems(category);
+CREATE INDEX IF NOT EXISTS idx_problems_difficulty_rating ON problems(difficulty_rating);
+CREATE INDEX IF NOT EXISTS idx_submissions_student_id ON submissions(student_id);
+CREATE INDEX IF NOT EXISTS idx_submissions_student_problem ON submissions(student_id, problem_id);
+CREATE INDEX IF NOT EXISTS idx_rating_history_student_id ON rating_history(student_id, recorded_at);
+CREATE INDEX IF NOT EXISTS idx_contests_status_start ON contests(status, start_time);
+  </pre>
+
+  <h2>4.5 Supporting Libraries</h2>
+
+  <p class="table-caption">Table 10: Backend Dependencies</p>
+  <table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Spring Boot</td><td>3.4.1</td><td>Application framework</td></tr>
+    <tr><td>Java</td><td>21 (LTS)</td><td>Primary language</td></tr>
+    <tr><td>jjwt (io.jsonwebtoken)</td><td>0.12.6</td><td>JWT generation and validation</td></tr>
+    <tr><td>Bucket4j</td><td>8.10.1</td><td>Token-bucket rate limiting</td></tr>
+    <tr><td>Caffeine</td><td>Managed by Spring</td><td>In-process L1 cache</td></tr>
+    <tr><td>MapStruct</td><td>1.6.3</td><td>Compile-time DTO mapping</td></tr>
+    <tr><td>Lombok</td><td>Managed by Spring</td><td>Boilerplate reduction</td></tr>
+    <tr><td>PostgreSQL JDBC</td><td>Managed by Spring</td><td>Database connectivity</td></tr>
+    <tr><td>HikariCP</td><td>Managed by Spring</td><td>JDBC connection pooling</td></tr>
+    <tr><td>Hibernate Validator</td><td>Managed by Spring</td><td>Bean validation</td></tr>
+  </table>
+
+  <p class="table-caption">Table 11: Frontend Dependencies</p>
+  <table>
+    <tr><th>Library</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Next.js</td><td>14.2.35</td><td>React framework (App Router, SSR)</td></tr>
+    <tr><td>React</td><td>18</td><td>UI library</td></tr>
+    <tr><td>TypeScript</td><td>5</td><td>Type-safe JavaScript</td></tr>
+    <tr><td>Tailwind CSS</td><td>3.4.1</td><td>Utility-first CSS framework</td></tr>
+    <tr><td>shadcn/ui</td><td>custom</td><td>Accessible UI component primitives</td></tr>
+    <tr><td>Zustand</td><td>5.0.14</td><td>Global state management (auth, contest)</td></tr>
+    <tr><td>React Hook Form</td><td>7.79.0</td><td>Performant form management</td></tr>
+    <tr><td>Zod</td><td>4.4.3</td><td>Runtime schema validation</td></tr>
+    <tr><td>Axios</td><td>1.18.0</td><td>HTTP client with interceptors</td></tr>
+    <tr><td>TanStack React Query</td><td>5.101.0</td><td>Server state, caching, refetching</td></tr>
+    <tr><td>Recharts</td><td>3.8.1</td><td>Responsive data visualization</td></tr>
+    <tr><td>Lucide React</td><td>1.18.0</td><td>SVG icon library</td></tr>
+    <tr><td>@fontsource/noto-sans-bengali</td><td>5.2.11</td><td>Bangla typography</td></tr>
+    <tr><td>clsx + tailwind-merge</td><td>latest</td><td>Conditional class name utilities</td></tr>
+  </table>
+
+  <h2>4.6 Languages</h2>
+
+  <h3>4.6.1 Java</h3>
+  <p>
+    Java is the primary backend language. It provides the strong static typing, robust ecosystem, and Spring Boot integration required for building a production-grade REST API. Java 21 LTS ensures stability and access to modern language features.
+  </p>
+
+  <h3>4.6.2 TypeScript</h3>
+  <p>
+    TypeScript is a typed superset of JavaScript. The entire Next.js frontend is written in TypeScript. Types for API responses are maintained in <code>lib/types/</code> and are kept in sync with backend DTOs manually. TypeScript's structural typing catches a large class of runtime errors at compile time, which is especially valuable when working with complex nested API response shapes.
+  </p>
+
+  <h3>4.6.3 SQL</h3>
+  <p>
+    SQL is used in the schema initialization files to create tables, constraints, indexes, and perform idempotent migrations. Hibernate generates most SQL at runtime, but complex performance-critical queries (such as the global leaderboard ranking with DENSE_RANK()) are written as native SQL queries in the repository layer.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 5 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 5<br>Testing, Security and Maintenance</h1>
+  </div>
+
+  <h2>5.1 Testing Methodology</h2>
+  <p>
+    A multi-level testing approach was adopted. The application is tested at the unit level, the integration level (using real in-memory or containerized databases), and the end-to-end (E2E) level via manual browser testing of all user flows. Each level serves a different purpose: unit tests verify individual components in isolation; integration tests verify that the layers work together correctly; manual E2E testing verifies that the application behaves correctly as experienced by a real user.
+  </p>
+  <p>
+    Particular attention was paid to the rating calculation logic, which is algorithmically complex. The Elo rating formula was tested with a range of player/problem rating combinations to verify that expected score calculations, rating deltas, and boundary conditions (minimum gain, maximum loss) all behave correctly.
+  </p>
+
+  <h2>5.2 Black Box Testing</h2>
+  <p>
+    Black-box testing examines the system from the outside, treating the internal implementation as a black box and testing only observable behavior against the requirements specification. The following test scenarios were executed:
+  </p>
+  <ul>
+    <li><span class="bold">Authentication flows:</span> Valid registration → login → token refresh → logout; invalid credentials; account lockout after 5 failures; locked account unlock after timeout.</li>
+    <li><span class="bold">Problem filtering:</span> Filter by category only; by difficulty only; by type only; combined filters; empty result; pagination boundary conditions.</li>
+    <li><span class="bold">Practice submission:</span> Correct MCQ answer → CORRECT verdict + positive rating delta; wrong MCQ → WRONG + negative delta; correct Short Answer (case/whitespace insensitive) → CORRECT.</li>
+    <li><span class="bold">Contest registration:</span> Register for upcoming contest → success; attempt to register after deadline → error; attempt to submit before LIVE → error; submit during LIVE → success with stored submission.</li>
+    <li><span class="bold">Rate limiting:</span> Submit 6 requests in one minute to the submission endpoint → 6th request returns 429.</li>
+    <li><span class="bold">Authorization:</span> Student trying to create a problem → 403; guest trying to access /dashboard → redirected to /login; problem setter trying to access contest creation → 403.</li>
+    <li><span class="bold">Profile visibility:</span> View own profile (full: email included); view another user's public profile (restricted: no email).</li>
+  </ul>
+
+  <h2>5.3 White Box Testing</h2>
+  <p>
+    White-box testing uses knowledge of the source code to design tests that exercise internal logic paths. The following were the focus areas:
+  </p>
+  <ul>
+    <li><span class="bold">RatingCalculationService:</span> Unit tests for Elo delta calculation at extreme rating differences (very high vs. very low, equal ratings). Boundary checks for minimum gain (+5) and maximum loss clamp.</li>
+    <li><span class="bold">JwtService:</span> Tests for token generation, claim extraction, expiration detection, and invalid signature rejection.</li>
+    <li><span class="bold">ContestScheduler:</span> Integration test that sets a contest's startTime to a past timestamp, runs the scheduler, and verifies the contest transitions to LIVE. Similarly for LIVE → ENDED.</li>
+    <li><span class="bold">CategoryRating update:</span> Tests verifying that a correct submission increments only the relevant category's rating, not the overall rating.</li>
+    <li><span class="bold">RefreshToken rotation:</span> Test that after refresh, the old token is marked revoked and a new token is returned; attempting to reuse the old token returns 401.</li>
+  </ul>
+
+  <h2>5.4 Security</h2>
+  <p>
+    Security is a central concern of Onushiddhanto. The system implements a defense-in-depth model across authentication, authorization, data validation, and transport:
+  </p>
+
+  <h3>5.4.1 Authentication</h3>
+  <p>
+    Users authenticate with email and password. Passwords are hashed with BCrypt at strength 12 (approximately 400ms per hash on a modern CPU, making brute-force attacks expensive). On successful login, two tokens are issued:
+  </p>
+  <ul>
+    <li><span class="bold">Access Token:</span> JWT signed with HS256, expires in 15 minutes, carries userId, role, and display name as claims.</li>
+    <li><span class="bold">Refresh Token:</span> Opaque UUID stored as a row in the refresh_tokens table, expires in 7 days. On use, it is revoked and a new pair is issued (token rotation). This prevents refresh token theft from replay attacks.</li>
+  </ul>
+
+  <h3>5.4.2 Authorization (RBAC)</h3>
+  <p>
+    Three roles are enforced via Spring Security method security (<code>@PreAuthorize</code>) and URL-based security rules:
+  </p>
+  <table>
+    <tr>
+      <th>Role</th>
+      <th>Permissions</th>
+    </tr>
+    <tr>
+      <td>STUDENT</td>
+      <td>Submit answers (practice and contest), view own profile and stats, view public content (problems, leaderboards, profiles)</td>
+    </tr>
+    <tr>
+      <td>PROBLEM_SETTER</td>
+      <td>All STUDENT permissions + create/edit own problems (DRAFT only; Admin publishes)</td>
+    </tr>
+    <tr>
+      <td>ADMIN</td>
+      <td>All PROBLEM_SETTER permissions + publish/delete any problem, create/manage contests, trigger rating calculation, access full admin panel</td>
+    </tr>
+  </table>
+
+  <h3>5.4.3 Rate Limiting</h3>
+  <p class="table-caption">Table 8: Rate Limiting Configuration</p>
+  <table>
+    <tr><th>Endpoint</th><th>Limit</th><th>Scope</th><th>Response on Breach</th></tr>
+    <tr><td>POST /api/auth/login</td><td>10/minute</td><td>Per IP address</td><td>429 Too Many Requests</td></tr>
+    <tr><td>POST /api/submissions/*</td><td>5/minute</td><td>Per authenticated user</td><td>429 Too Many Requests</td></tr>
+    <tr><td>All other API endpoints</td><td>100/minute</td><td>Per IP address</td><td>429 Too Many Requests</td></tr>
+  </table>
+
+  <h3>5.4.4 Account Lockout</h3>
+  <p>
+    After 5 consecutive failed login attempts, the user's account is locked for a configurable duration (default: 30 minutes). The lockout is stored in the user record (failedLoginAttempts counter + accountLockedUntil timestamp). Locked accounts receive a clear error message. Successful login resets the counter. This mitigates credential stuffing and brute-force attacks.
+  </p>
+
+  <h3>5.4.5 Input Validation</h3>
+  <p>
+    All request bodies are validated with Bean Validation 3 annotations (<code>@NotBlank</code>, <code>@Size</code>, <code>@Email</code>, <code>@Min</code>, <code>@Max</code>) on DTO fields. Invalid requests receive 400 Bad Request with a structured error body. Short-answer comparisons are trimmed and case-normalized before comparison to the stored correct answer.
+  </p>
+
+  <h3>5.4.6 SQL Injection Prevention</h3>
+  <p>
+    All database queries use parameterized queries via Hibernate/JPA (JPQL or native SQL with named parameters). No string concatenation is used to build SQL queries, eliminating SQL injection risk.
+  </p>
+
+  <h3>5.4.7 CORS</h3>
+  <p>
+    CORS is configured with an explicit allowlist of permitted origins, controlled by the <code>CORS_ALLOWED_ORIGINS</code> environment variable. In development this is set to <code>http://localhost:3000</code>; in production it is set to the production frontend domain. Wildcard origins are not permitted.
+  </p>
+
+  <h3>5.4.8 HTTPS</h3>
+  <p>
+    In production deployment (Render, Koyeb, Vercel), HTTPS is enforced at the platform/proxy level. The application itself does not handle TLS termination but expects all traffic to arrive over HTTPS.
+  </p>
+
+  <h2>5.5 Maintenance</h2>
+  <p>
+    The layered architecture, DTO pattern, and compile-time code generation (MapStruct, Lombok) make the codebase maintainable: each layer can be changed without affecting the others as long as interfaces are preserved. The four types of software maintenance are addressed as follows:
+  </p>
+
+  <p class="table-caption">Table 9: Software Maintenance Types</p>
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Applicability to Onushiddhanto</th>
+    </tr>
+    <tr>
+      <td>Corrective Maintenance</td>
+      <td>Fix bugs and runtime errors</td>
+      <td>Test-driven development and structured exception handling allow rapid diagnosis and correction. GlobalExceptionHandler provides consistent error responses for all uncaught exceptions.</td>
+    </tr>
+    <tr>
+      <td>Adaptive Maintenance</td>
+      <td>Update to new environments (Spring Boot upgrades, PostgreSQL upgrades)</td>
+      <td>Spring Boot's managed dependency BOM makes version upgrades low-risk. schema.sql uses IF NOT EXISTS guards for idempotent re-initialization.</td>
+    </tr>
+    <tr>
+      <td>Perfective Maintenance</td>
+      <td>Improve performance or user experience</td>
+      <td>The Caffeine cache layer can be tuned (TTL, max-size) without code changes via configuration. New problem categories can be added by extending the Category enum and adding a data.sql seed entry.</td>
+    </tr>
+    <tr>
+      <td>Preventive Maintenance</td>
+      <td>Refactoring, dependency updates, addressing technical debt</td>
+      <td>The clean layered architecture and compile-time DTO mappers reduce accumulation of technical debt. Unused entities are avoided by design.</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 6 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 6<br>Project Features and Functionalities</h1>
+  </div>
+
+  <p>This chapter walks through the principal features of Onushiddhanto as experienced by each type of user. All problem content, UI labels, and explanations are presented in Bangla throughout the platform.</p>
+
+  <h2>6.1 Authentication and Access Control</h2>
+  <p>
+    Students register by providing their full name, email address, password (minimum 8 characters), grade (e.g., "Class 9"), and institution name. Optionally, they may provide a custom username; if omitted, a username is auto-generated from their name. Upon successful registration, the account is immediately active as a STUDENT role.
+  </p>
+  <p>
+    Login requires email and password. A maximum of 5 consecutive failed attempts locks the account for 30 minutes. Successful login returns an access token (JWT, 15 minutes) and a refresh token (opaque UUID, 7 days). The Next.js middleware reads the access token from a cookie to enforce route protection server-side: unauthenticated users are redirected to /login; users without ADMIN or PROBLEM_SETTER roles are blocked from /admin routes.
+  </p>
+  <p>
+    Token rotation is implemented for security: each use of a refresh token revokes it and issues a new pair. Logout revokes the refresh token immediately. API keys for programmatic access are planned for a future release.
+  </p>
+
+  <p class="section-note">Note: Insert screenshot of the Login Page and/or Registration Page here.</p>
+
+  <h2>6.2 Problem Browsing and Solving</h2>
+
+  <h3>6.2.1 Problem List</h3>
+  <p>
+    The problem list page displays all published problems in a filterable, paginated table. Students can filter by:
+  </p>
+  <ul>
+    <li><span class="bold">Category:</span> All five domains (Mathematical Logic, Geometric Analysis, Algorithmic Thinking, Data Interpretation, Mental Ability)</li>
+    <li><span class="bold">Difficulty:</span> BEGINNER, EASY, MEDIUM, HARD, EXPERT</li>
+    <li><span class="bold">Type:</span> MCQ or SHORT_ANSWER</li>
+  </ul>
+  <p>
+    Each row shows the Bangla title, category badge, difficulty badge (color-coded), problem type, and — for authenticated users — a "Solved" indicator.
+  </p>
+
+  <p class="section-note">Note: Insert screenshot of the Problem List page here.</p>
+  <p class="figure-caption">Figure 8: Problem List Page</p>
+
+  <h3>6.2.2 Problem Detail (MCQ)</h3>
+  <p>
+    The problem detail page displays the full Bangla problem statement. For MCQ problems, four options (A, B, C, D) are shown as radio buttons, each with its Bangla text. Students select an option and click "Submit." The verdict (CORRECT / WRONG) is shown immediately, along with the rating delta. If an explanation is provided, it is shown after submission.
+  </p>
+
+  <h3>6.2.3 Problem Detail (Short Answer)</h3>
+  <p>
+    Short-answer problems display a text input field. The student types their answer and submits. Comparison is case-insensitive and whitespace-trimmed, so minor formatting differences do not cause incorrect verdicts.
+  </p>
+
+  <p class="section-note">Note: Insert screenshot of the Problem Solving page (MCQ) here.</p>
+  <p class="figure-caption">Figure 9: Problem Solving Page (MCQ)</p>
+
+  <h2>6.3 Rating System</h2>
+
+  <h3>6.3.1 Problem Categories and Difficulty Levels</h3>
+
+  <p class="table-caption">Table 4: Problem Categories</p>
+  <table>
+    <tr><th>Category Key</th><th>Bangla Label</th><th>Topic Domain</th></tr>
+    <tr><td>MATHEMATICAL_LOGIC</td><td>গাণিতিক যুক্তি ও ধারা</td><td>Series, patterns, number theory, combinatorics</td></tr>
+    <tr><td>GEOMETRIC_ANALYSIS</td><td>জ্যামিতিক বিশ্লেষণ ও অনুসিদ্ধান্ত</td><td>Geometry, spatial reasoning, shape decomposition</td></tr>
+    <tr><td>ALGORITHMIC_THINKING</td><td>অ্যালগরিদমিক চিন্তাধারা</td><td>Logic puzzles, grids, step-by-step reasoning (no code)</td></tr>
+    <tr><td>DATA_INTERPRETATION</td><td>উপাত্ত বিশ্লেষণ</td><td>Charts, tables, graphs, statistics</td></tr>
+    <tr><td>MENTAL_ABILITY</td><td>মানসিক দক্ষতা</td><td>Directions, relations, Venn diagrams, analogy</td></tr>
+  </table>
+
+  <p class="table-caption">Table 5: Difficulty Levels and Numeric Ratings</p>
+  <table>
+    <tr><th>Difficulty</th><th>Numeric Rating</th><th>Target Audience</th></tr>
+    <tr><td>BEGINNER</td><td>800</td><td>Class 6–7</td></tr>
+    <tr><td>EASY</td><td>1000</td><td>Class 8–9</td></tr>
+    <tr><td>MEDIUM</td><td>1300</td><td>Class 10</td></tr>
+    <tr><td>HARD</td><td>1600</td><td>Class 11</td></tr>
+    <tr><td>EXPERT</td><td>1900</td><td>Class 12 / Olympiad</td></tr>
+  </table>
+
+  <h3>6.3.2 Practice Mode Rating (Category Sub-Rating)</h3>
+  <p>
+    When a student solves a problem in practice mode, the relevant category sub-rating is updated using a modified Elo formula:
+  </p>
+  <pre>
+  Expected Score = 1 / (1 + 10^((problemRating - playerRating) / 400))
+
+  On CORRECT:
+    Δrating = K × (1 - expectedScore)
+    Minimum gain = +5 (even if rating far exceeds problem)
+
+  On WRONG:
+    Δrating = -10 (fixed penalty, regardless of problem difficulty)
+  </pre>
+  <p>
+    This formula rewards solving harder problems more (larger Δrating when playerRating &lt; problemRating) and penalizes giving incorrect answers on easy problems.
+  </p>
+
+  <h3>6.3.3 Contest Mode Rating (Overall Rating)</h3>
+  <p>
+    Overall rating is only affected by contest performance. After a contest transitions to ENDED, the RatingCalculationService runs and:
+  </p>
+  <ol>
+    <li><span class="bold">Scores each participant:</span> Score = sum of difficulty ratings of solved problems + time bonus (proportional to solve speed within the contest duration) minus wrong-attempt penalties.</li>
+    <li><span class="bold">Ranks by score:</span> Participants are ranked by score descending; ties are broken by total solve time ascending.</li>
+    <li><span class="bold">Calculates Elo delta:</span> Each participant's seed (expected rank from pre-contest ratings via Elo win probability) is compared to their actual rank. Delta = (seed - actualRank) × 400 / N, clamped to [-300, +300]. Beginners (rating &lt; 1000) receive a 1.5× multiplier to encourage participation.</li>
+    <li><span class="bold">Persists results:</span> User.overallRating updated; RatingHistory rows appended; contest status → RATED.</li>
+  </ol>
+
+  <h2>6.4 Contest System</h2>
+
+  <h3>6.4.1 Contest Lifecycle</h3>
+  <p>Contests follow a strict state machine managed by ContestScheduler (runs every 60 seconds):</p>
+  <pre>
+  DRAFT ──(admin schedules)──→ SCHEDULED
+                                   │
+                    (startTime ≤ now, scheduler)
+                                   │
+                                   ▼
+                                  LIVE
+                                   │
+                    (endTime ≤ now, scheduler)
+                                   │
+                                   ▼
+                                 ENDED
+                                   │
+                  (RatingCalculationService runs)
+                                   │
+                                   ▼
+                                 RATED
+  </pre>
+  <p class="figure-caption">Figure 6: Contest Lifecycle State Machine</p>
+
+  <h3>6.4.2 Contest Features</h3>
+  <ul>
+    <li>Students must explicitly register for a contest before the registration deadline (30 minutes before start).</li>
+    <li>During LIVE, students can submit answers to any contest problem. Multiple submissions to the same problem are allowed; the last submission is the final verdict.</li>
+    <li>Problems in a contest have individual point values and are displayed in a defined order.</li>
+    <li>The real-time leaderboard refreshes on each page load (polling from front end). It shows rank, score, problems solved, and total solve time.</li>
+    <li>After the contest ends, each student can view their individual result — which problems they solved, how fast, and their rating change.</li>
+  </ul>
+
+  <p class="section-note">Note: Insert screenshot of the Contest Page (LIVE state with leaderboard) here.</p>
+  <p class="figure-caption">Figure 10: Contest Page with Live Leaderboard</p>
+
+  <h2>6.5 Student Dashboard</h2>
+  <p>
+    The dashboard is the first page a student sees after login. It aggregates all performance data in a single view via one API call (<code>GET /api/dashboard</code>, cached for 5 minutes):
+  </p>
+  <ul>
+    <li><span class="bold">Stat Cards:</span> Overall rating, global rank, total problems solved, contests participated, current streak (consecutive days with at least one correct solve).</li>
+    <li><span class="bold">Rating History Graph:</span> A Recharts line chart showing the student's overall rating over the last 6 months, with per-category sub-rating lines overlaid.</li>
+    <li><span class="bold">Activity Heatmap / Bar Chart:</span> Last 30 days of daily submission counts, highlighting active days.</li>
+    <li><span class="bold">Category Breakdown:</span> Five category sub-ratings displayed as bars or a spider chart with percentages.</li>
+    <li><span class="bold">Weak Topics:</span> The 2–3 categories with the lowest accuracy rate, with a call-to-action to practice in those areas.</li>
+    <li><span class="bold">Recommended Problems:</span> 5 problems selected by the RecommendationService, displayed as cards with title, category, and difficulty.</li>
+    <li><span class="bold">Upcoming Contests:</span> The next 3 scheduled contests with countdown timers and registration buttons.</li>
+    <li><span class="bold">Recent Submissions:</span> Last 10 submissions (problem name, verdict, date, rating delta).</li>
+  </ul>
+
+  <p class="section-note">Note: Insert screenshot of the Student Dashboard here.</p>
+  <p class="figure-caption">Figure 7: Student Dashboard</p>
+
+  <h2>6.6 Leaderboard</h2>
+  <p>
+    The global leaderboard ranks all STUDENT-role users by overall rating (descending), paginated at 20 per page. It displays: rank, username, overall rating, problems solved, and contests participated. The current user's rank is always shown at the top of the page regardless of their page position.
+  </p>
+  <p>
+    Per-category leaderboards rank students by their category sub-rating. Students can switch between categories using a tab or dropdown selector.
+  </p>
+
+  <p class="section-note">Note: Insert screenshot of the Global Leaderboard page here.</p>
+  <p class="figure-caption">Figure 12: Global Leaderboard</p>
+
+  <h2>6.7 Profile Management</h2>
+  <p>
+    Every user has a public profile accessible at <code>/profile/[username]</code>. The public profile displays: display name, username, grade, institution, bio, overall rating, global rank, total solved, contests participated, and current streak. Email is never shown publicly.
+  </p>
+  <p>
+    The authenticated user can edit their own profile (name, username, grade, institution, bio) via the profile edit form. Username changes are validated for uniqueness before saving. Editing the profile invalidates the public-profile cache for that user.
+  </p>
+
+  <h2>6.8 Admin Panel</h2>
+  <p>
+    The admin panel is accessible at <code>/admin</code> to users with ADMIN or PROBLEM_SETTER roles. It provides:
+  </p>
+
+  <h3>6.8.1 Problem Management</h3>
+  <p>
+    Admins and Problem Setters access a table of all problems. Each row shows title, category, difficulty, type, status (DRAFT/PUBLISHED), and created-by. Actions available:
+  </p>
+  <ul>
+    <li><span class="bold">Create:</span> A form to enter Bangla title, Bangla question text, category, difficulty, problem type, and (for MCQ) four Bangla option texts with one marked correct, plus the expected correct answer.</li>
+    <li><span class="bold">Edit:</span> Same form pre-populated with existing values.</li>
+    <li><span class="bold">Publish:</span> Admin-only action to change status from DRAFT to PUBLISHED.</li>
+    <li><span class="bold">Delete:</span> Admin-only soft delete (sets active = false).</li>
+  </ul>
+
+  <p class="section-note">Note: Insert screenshot of the Admin Problem Management page here.</p>
+  <p class="figure-caption">Figure 11: Admin Problem Management</p>
+
+  <h3>6.8.2 Contest Management</h3>
+  <p>
+    Admins access a contest list and can:
+  </p>
+  <ul>
+    <li>Create a new contest (title, description, start time, end time).</li>
+    <li>Add published problems to the contest with ordering and point values.</li>
+    <li>Schedule the contest (DRAFT → SCHEDULED).</li>
+    <li>Cancel a scheduled contest (SCHEDULED → DRAFT) if plans change.</li>
+    <li>View contest statistics (registered count, submission count, per-problem solve rate).</li>
+    <li>Manually trigger rating calculation if the scheduler encountered an error.</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════ CHAPTER 7 ═══════════════════════════════════ -->
+<div class="page">
+  <div class="chapter-header">
+    <h1>Chapter 7<br>Limitations, Future Work and Conclusion</h1>
+  </div>
+
+  <h2>7.1 Limitations</h2>
+  <ul>
+    <li><span class="bold">In-process caching only:</span> The Caffeine cache is local to one application instance. If the application is scaled horizontally (multiple backend instances), caches will be inconsistent across instances. A distributed cache (Redis) would be required for true horizontal scaling.</li>
+    <li><span class="bold">No real-time push:</span> The leaderboard and dashboard refresh only when the user navigates or refreshes the page. There is no WebSocket or Server-Sent Event channel for live updates during a contest.</li>
+    <li><span class="bold">Schema migration:</span> Database schema changes are managed by schema.sql with IF NOT EXISTS guards. This is suitable for initial deployment but does not support complex migrations (column renames, data transformations). A proper migration tool (Flyway or Liquibase) should be adopted for production evolution.</li>
+    <li><span class="bold">No image support in problems:</span> Problem statements are stored as plain text/Bangla text. Problems that require diagrams, charts, or geometric figures cannot include embedded images in the current implementation.</li>
+    <li><span class="bold">No email notifications:</span> The system does not send email notifications for account registration confirmation, password reset, or contest reminders. An email integration (e.g., SendGrid, Spring Mail) is planned.</li>
+    <li><span class="bold">Single-node scheduler:</span> The ContestScheduler runs on the single backend instance. In a multi-instance deployment, multiple schedulers would fire simultaneously, causing duplicate state transitions. A distributed lock or an external job scheduler (Quartz, Spring Batch) would be required.</li>
+    <li><span class="bold">No plagiarism / answer-sharing detection:</span> As answers are short (MCQ option or text), there is no mechanism to detect coordinated answer sharing between contest participants.</li>
+  </ul>
+
+  <h2>7.2 Future Work</h2>
+  <p>The platform has a clear path toward a more complete and scalable product:</p>
+  <ul>
+    <li><span class="bold">Image and LaTeX support in problems:</span> Integrate a math rendering library (KaTeX or MathJax) to allow mathematical expressions and embed images in Bangla problem statements, enabling geometry diagrams and data interpretation charts.</li>
+    <li><span class="bold">Real-time contest updates:</span> Add WebSocket (Spring WebSocket) or Server-Sent Events to push leaderboard updates and contest announcements to participants without polling.</li>
+    <li><span class="bold">Email notifications:</span> Integrate Spring Mail with an SMTP provider to send registration confirmation, password reset, and contest reminder emails.</li>
+    <li><span class="bold">Distributed caching (Redis):</span> Replace the in-process Caffeine cache with Redis to support multiple backend instances and provide consistent cache invalidation.</li>
+    <li><span class="bold">Flyway / Liquibase migrations:</span> Adopt a proper database migration tool for production schema evolution, replacing the current schema.sql approach.</li>
+    <li><span class="bold">Mobile application:</span> Develop a React Native or Flutter mobile app targeting Android (primary platform in Bangladesh), with offline problem-solving capability.</li>
+    <li><span class="bold">Social features:</span> Following other students, commenting on problem solutions (after the contest ends), badges and achievements for milestones (first solve, 100-day streak).</li>
+    <li><span class="bold">Teacher dashboard:</span> A class management interface where teachers can create groups, assign problems, and track student progress — oriented toward school and coaching center use cases.</li>
+    <li><span class="bold">Bangla problem generation assistance:</span> AI-assisted problem drafting tool for Problem Setters, using a large language model fine-tuned on Bangla educational content to suggest problem variations.</li>
+    <li><span class="bold">Advanced analytics:</span> Per-problem statistics (solve rate, average time, difficulty calibration based on actual solve rates vs. assigned rating), accessible to Problem Setters for quality control.</li>
+  </ul>
+
+  <h2>7.3 Conclusion</h2>
+  <p>
+    Onushiddhanto (অনুসিদ্ধান্ত) demonstrates that a full-featured competitive problem-solving platform — complete with a rating engine, live timed contests, personalized recommendations, and rich performance analytics — can be built end-to-end in the Bangla language and without requiring programming knowledge from its users. By removing the two principal barriers to competitive problem-solving for Bangladeshi school students — language and programming prerequisites — the platform opens access to a category of educational tool that was previously unavailable in Bengali.
+  </p>
+  <p>
+    The system is technically robust: a multi-layered security model (JWT with token rotation, Bucket4j rate limiting, BCrypt password hashing, account lockout, RBAC) protects both user data and system integrity; a modified Elo rating system with per-category sub-ratings and a Codeforces-inspired post-contest engine provides a fair and motivating progression model; and a Caffeine-backed caching strategy with 8 named caches delivers fast response times without external infrastructure. The automated contest scheduler transitions contests through a five-state lifecycle reliably, with per-contest error isolation.
+  </p>
+  <p>
+    The platform is not just a proof-of-concept — all five major feature phases have been fully implemented and the system is ready for production deployment on free-tier cloud services. Future work focused on real-time updates, image support in problems, distributed caching, email notifications, and a mobile application can further close the gap between Onushiddhanto and a fully commercial-grade educational product.
+  </p>
+  <p>
+    Ultimately, Onushiddhanto's central contribution is not any single technical choice, but the decision to make language accessibility the first-class concern of the entire design. Every element — problem content, UI labels, explanations, typography, and even the platform's name — is chosen to make a Bangladeshi student feel that this platform was built specifically for them. We believe this approach can serve as a model for building localized educational technology in other underserved language communities.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════ REFERENCES ═══════════════════════════════════ -->
+<div class="page">
+  <h1>References</h1>
+  <p>[1] Codeforces Competitive Programming Platform. https://codeforces.com/</p>
+  <p>[2] Khan Academy. https://www.khanacademy.org/</p>
+  <p>[3] Shiksha.com — Indian Education Platform. https://shiksha.com/</p>
+  <p>[4] Spring Boot Framework. https://spring.io/projects/spring-boot</p>
+  <p>[5] Spring Security. https://spring.io/projects/spring-security</p>
+  <p>[6] Next.js Framework. https://nextjs.org/</p>
+  <p>[7] React JavaScript Library. https://react.dev/</p>
+  <p>[8] PostgreSQL Database. https://www.postgresql.org/</p>
+  <p>[9] JSON Web Tokens (JWT). https://jwt.io/</p>
+  <p>[10] JJWT Library. https://github.com/jwtk/jjwt</p>
+  <p>[11] Bucket4j Rate Limiting Library. https://github.com/bucket4j/bucket4j</p>
+  <p>[12] Caffeine Cache. https://github.com/ben-manes/caffeine</p>
+  <p>[13] MapStruct DTO Mapper. https://mapstruct.org/</p>
+  <p>[14] Lombok. https://projectlombok.org/</p>
+  <p>[15] TanStack React Query. https://tanstack.com/query/latest</p>
+  <p>[16] Zustand State Management. https://github.com/pmndrs/zustand</p>
+  <p>[17] Recharts. https://recharts.org/</p>
+  <p>[18] shadcn/ui Component Library. https://ui.shadcn.com/</p>
+  <p>[19] Tailwind CSS. https://tailwindcss.com/</p>
+  <p>[20] Noto Sans Bengali Font. https://fonts.google.com/noto/specimen/Noto+Sans+Bengali</p>
+  <p>[21] Zod Schema Validation. https://zod.dev/</p>
+  <p>[22] React Hook Form. https://react-hook-form.com/</p>
+  <p>[23] Axios HTTP Client. https://axios-http.com/</p>
+  <p>[24] HikariCP Connection Pool. https://github.com/brettwooldridge/HikariCP</p>
+  <p>[25] Software Development Life Cycle (SDLC). https://www.geeksforgeeks.org/software-development-life-cycle-sdlc/</p>
+  <p>[26] Elo Rating System. Elo, A. E. (1978). <em>The Rating of Chessplayers, Past and Present</em>. Arpad Elo.</p>
+  <p>[27] BCrypt Password Hashing. https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html</p>
+  <p>[28] Bean Validation (Jakarta EE). https://beanvalidation.org/</p>
+  <p>[29] Docker. https://www.docker.com/</p>
+  <p>[30] Render Cloud Platform. https://render.com/</p>
+  <p>[31] Neon Serverless PostgreSQL. https://neon.tech/</p>
+  <p>[32] Software testing methods. https://www.tutorialspoint.com/software_testing/software_testing_methods.htm</p>
+  <p>[33] Software maintenance. https://www.geeksforgeeks.org/software-engineering-software-maintenance/</p>
+</div>
+
+<!-- ═══════════════════════════════════ APPENDIX ═══════════════════════════════════ -->
+<div class="page">
+  <h1>Appendix A — REST API Reference</h1>
+
+  <p class="table-caption">Table 6: Complete REST API Endpoints</p>
+  <table>
+    <tr>
+      <th>Method</th>
+      <th>Endpoint</th>
+      <th>Auth Required</th>
+      <th>Description</th>
+    </tr>
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Authentication (/api/auth)</td></tr>
+    <tr><td>POST</td><td>/api/auth/register</td><td>Public</td><td>Create new STUDENT account</td></tr>
+    <tr><td>POST</td><td>/api/auth/login</td><td>Public</td><td>Email + password → JWT pair</td></tr>
+    <tr><td>POST</td><td>/api/auth/refresh</td><td>Public</td><td>Rotate refresh token → new JWT pair</td></tr>
+    <tr><td>POST</td><td>/api/auth/logout</td><td>Public</td><td>Revoke refresh token</td></tr>
+
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Problems (/api/problems)</td></tr>
+    <tr><td>GET</td><td>/api/problems</td><td>Public</td><td>List published problems (paginated, filterable)</td></tr>
+    <tr><td>GET</td><td>/api/problems/{id}</td><td>Public</td><td>Get single problem detail</td></tr>
+    <tr><td>GET</td><td>/api/problems/random</td><td>Student</td><td>Get a random published problem</td></tr>
+    <tr><td>GET</td><td>/api/problems/recommended</td><td>Student</td><td>Elo-based personalized recommendations</td></tr>
+    <tr><td>POST</td><td>/api/problems</td><td>ADMIN/SETTER</td><td>Create new problem (DRAFT)</td></tr>
+    <tr><td>PUT</td><td>/api/problems/{id}</td><td>ADMIN/SETTER</td><td>Update problem</td></tr>
+    <tr><td>DELETE</td><td>/api/problems/{id}</td><td>ADMIN</td><td>Soft-delete problem</td></tr>
+    <tr><td>POST</td><td>/api/problems/{id}/publish</td><td>ADMIN</td><td>DRAFT → PUBLISHED</td></tr>
+
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Submissions (/api/submissions)</td></tr>
+    <tr><td>POST</td><td>/api/submissions/practice</td><td>Student</td><td>Submit practice answer → instant verdict + rating</td></tr>
+    <tr><td>POST</td><td>/api/submissions/contest/{contestId}</td><td>Student</td><td>Submit answer during LIVE contest</td></tr>
+    <tr><td>GET</td><td>/api/submissions/my</td><td>Student</td><td>Paginated submission history</td></tr>
+    <tr><td>GET</td><td>/api/submissions/my/stats</td><td>Student</td><td>Accuracy, avg time, category sub-ratings</td></tr>
+    <tr><td>GET</td><td>/api/submissions/problem/{id}</td><td>Student</td><td>All attempts on a specific problem</td></tr>
+
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Contests (/api/contests)</td></tr>
+    <tr><td>GET</td><td>/api/contests</td><td>Public</td><td>List all contests (filterable by status)</td></tr>
+    <tr><td>GET</td><td>/api/contests/upcoming</td><td>Public</td><td>Next upcoming SCHEDULED contests</td></tr>
+    <tr><td>GET</td><td>/api/contests/{id}</td><td>Public</td><td>Contest detail</td></tr>
+    <tr><td>GET</td><td>/api/contests/{id}/problems</td><td>Public</td><td>Contest problems (visible when LIVE/ENDED/RATED)</td></tr>
+    <tr><td>GET</td><td>/api/contests/{id}/leaderboard</td><td>Public</td><td>Current leaderboard</td></tr>
+    <tr><td>GET</td><td>/api/contests/{id}/my-status</td><td>Student</td><td>Registration status and my submissions</td></tr>
+    <tr><td>POST</td><td>/api/contests/{id}/register</td><td>Student</td><td>Register for contest</td></tr>
+    <tr><td>POST</td><td>/api/contests</td><td>ADMIN</td><td>Create contest (DRAFT)</td></tr>
+    <tr><td>PUT</td><td>/api/contests/{id}</td><td>ADMIN</td><td>Update contest (DRAFT/SCHEDULED only)</td></tr>
+    <tr><td>POST</td><td>/api/contests/{id}/problems</td><td>ADMIN</td><td>Add problem to contest</td></tr>
+    <tr><td>DELETE</td><td>/api/contests/{id}/problems/{pid}</td><td>ADMIN</td><td>Remove problem from contest</td></tr>
+    <tr><td>POST</td><td>/api/contests/{id}/schedule</td><td>ADMIN</td><td>DRAFT → SCHEDULED</td></tr>
+    <tr><td>POST</td><td>/api/contests/{id}/cancel</td><td>ADMIN</td><td>SCHEDULED → DRAFT (cancel scheduling)</td></tr>
+    <tr><td>POST</td><td>/api/contests/{id}/calculate-ratings</td><td>ADMIN</td><td>Manually trigger post-contest rating calculation</td></tr>
+    <tr><td>GET</td><td>/api/contests/{id}/stats</td><td>ADMIN</td><td>Contest statistics (participants, solve rates)</td></tr>
+
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Dashboard (/api/dashboard)</td></tr>
+    <tr><td>GET</td><td>/api/dashboard</td><td>Student</td><td>Full dashboard (cached 5 min)</td></tr>
+    <tr><td>GET</td><td>/api/dashboard/stats</td><td>Student</td><td>Compact stat snapshot (cached 5 min)</td></tr>
+    <tr><td>GET</td><td>/api/dashboard/activity</td><td>Student</td><td>30-day daily submission counts</td></tr>
+    <tr><td>GET</td><td>/api/dashboard/improvement</td><td>Student</td><td>6-month rating history graph (cached 10 min)</td></tr>
+    <tr><td>GET</td><td>/api/dashboard/weak-topics</td><td>Student</td><td>Categories with lowest accuracy (cached 10 min)</td></tr>
+
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Leaderboard (/api/leaderboard)</td></tr>
+    <tr><td>GET</td><td>/api/leaderboard</td><td>Public</td><td>Global leaderboard (paginated, cached 10 min)</td></tr>
+    <tr><td>GET</td><td>/api/leaderboard/category/{cat}</td><td>Public</td><td>Per-category leaderboard (cached 10 min)</td></tr>
+    <tr><td>GET</td><td>/api/leaderboard/my-rank</td><td>Student</td><td>User's global rank + per-category ranks (cached 2 min)</td></tr>
+
+    <tr><td colspan="4" style="background:#eee; font-weight:bold;">Profile (/api/profile)</td></tr>
+    <tr><td>GET</td><td>/api/profile/me</td><td>Student</td><td>Full authenticated user profile</td></tr>
+    <tr><td>PUT</td><td>/api/profile/me</td><td>Student</td><td>Update own profile (name, username, grade, bio)</td></tr>
+    <tr><td>GET</td><td>/api/profile/{username}</td><td>Public</td><td>Public profile (cached 10 min)</td></tr>
+  </table>
+
+  <br><br>
+
+  <h1>Appendix B — Cache Configuration</h1>
+
+  <p class="table-caption">Table 7: Caffeine Cache Configuration</p>
+  <table>
+    <tr><th>Cache Name</th><th>TTL</th><th>Max Size</th><th>Purpose</th></tr>
+    <tr><td>dashboard</td><td>5 minutes</td><td>500</td><td>Full dashboard response per user</td></tr>
+    <tr><td>dashboard-stats</td><td>5 minutes</td><td>500</td><td>Compact stats snapshot per user</td></tr>
+    <tr><td>improvement-graph</td><td>10 minutes</td><td>500</td><td>6-month rating history per user</td></tr>
+    <tr><td>weak-topics</td><td>10 minutes</td><td>500</td><td>Weak category analysis per user</td></tr>
+    <tr><td>leaderboard</td><td>10 minutes</td><td>500</td><td>Global leaderboard pages</td></tr>
+    <tr><td>category-leaderboard</td><td>10 minutes</td><td>500</td><td>Per-category leaderboard pages</td></tr>
+    <tr><td>my-rank</td><td>2 minutes</td><td>500</td><td>User's global and category ranks (shorter TTL for freshness)</td></tr>
+    <tr><td>public-profile</td><td>10 minutes</td><td>500</td><td>Public profile view per username</td></tr>
+  </table>
+
+  <br><br>
+
+  <h1>Appendix C — Environment Variables</h1>
+  <pre>
+# Backend
+SPRING_PROFILES_ACTIVE    = dev | prod
+SERVER_PORT               = 8080
+DB_URL                    = jdbc:postgresql://host:5432/onushiddhanto
+DB_USERNAME               = (database username)
+DB_PASSWORD               = (database password)
+JWT_SECRET                = (Base64-encoded ≥256-bit random secret)
+JWT_EXPIRATION_MS         = 900000          # 15 minutes
+JWT_REFRESH_EXPIRATION_MS = 604800000       # 7 days
+CORS_ALLOWED_ORIGINS      = http://localhost:3000 (dev) / https://your-domain.com (prod)
+RATE_LIMIT_ENABLED        = true
+
+# Frontend
+NEXT_PUBLIC_API_URL       = http://localhost:8080 (dev) / https://api.your-domain.com (prod)
+  </pre>
+</div>
+
+</body>
+</html>

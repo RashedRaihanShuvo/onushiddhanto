@@ -1,0 +1,47 @@
+# ============================================================
+#  Render Blueprint — onushiddhanto backend
+#  https://render.com/docs/blueprint-spec
+#
+#  How to use:
+#  1. Push this file to GitHub.
+#  2. Render Dashboard → New → Blueprint → select this repo.
+#  3. Fill in the sync:false env vars from your Neon dashboard.
+# ============================================================
+
+services:
+  - type: web
+    name: onushiddhanto-backend
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /actuator/health
+
+    # Docker build uses backend/Dockerfile automatically.
+    # No branch pin — Render deploys the default branch on push.
+
+    envVars:
+      # ── Database (Neon) ──────────────────────────────────────
+      # DB_URL must be JDBC format, NOT the Neon psql URL.
+      # Neon gives:    postgresql://user:pass@host/db?sslmode=require
+      # Convert to:    jdbc:postgresql://host/db?sslmode=require
+      - key: DB_URL
+        sync: false          # set manually in Render dashboard
+
+      - key: DB_USERNAME
+        sync: false
+
+      - key: DB_PASSWORD
+        sync: false
+
+      # ── JWT ──────────────────────────────────────────────────
+      # Generate with:  openssl rand -base64 64
+      - key: JWT_SECRET
+        sync: false
+
+      # ── CORS ─────────────────────────────────────────────────
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://onushiddhanto.vercel.app
+
+      # ── Spring profile (prod Dockerfile already sets this) ───
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod

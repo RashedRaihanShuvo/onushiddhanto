@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# onushiddhanto — Frontend
 
-## Getting Started
+অনুসিদ্ধান্ত প্ল্যাটফর্মের Next.js 14 (App Router) frontend।
 
-First, run the development server:
+> সম্পূর্ণ প্রজেক্ট ডকুমেন্টেশন (টেক স্ট্যাক, API রেফারেন্স, ডিপ্লয়মেন্ট) আছে
+> [রুট README](../README.md)-এ।
+
+## দ্রুত শুরু
 
 ```bash
+cp .env.local.example .env.local   # Windows PowerShell: Copy-Item .env.local.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+খুলুন → [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> ⚠️ Backend (`http://localhost:8080`) আলাদাভাবে চালু থাকতে হবে —
+> দেখুন [backend সেটআপ](../README.md#-লোকাল-সেটআপ)।
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## এনভায়রনমেন্ট ভেরিয়েবল
 
-## Learn More
+`.env.local` ফাইলে:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8080/api
+NEXT_PUBLIC_APP_NAME=অনুসিদ্ধান্ত
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## স্ক্রিপ্ট
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| কমান্ড | কাজ |
+|--------|------|
+| `npm run dev` | ডেভেলপমেন্ট সার্ভার |
+| `npm run build` | প্রোডাকশন বিল্ড (type-check সহ) |
+| `npm run start` | বিল্ড করা অ্যাপ চালানো |
+| `npm run lint` | ESLint |
 
-## Deploy on Vercel
+## টেক স্ট্যাক
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+TypeScript 5 · Tailwind CSS 3.4 · shadcn/ui + Base UI · TanStack Query v5 ·
+Zustand 5 · React Hook Form + Zod · Axios · Recharts · Noto Sans Bengali
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ফোল্ডার স্ট্রাকচার
+
+```
+src/
+├── app/              # App Router — (auth), (main), admin route groups
+├── components/       # admin, contest, dashboard, problem, layout, shared, ui
+└── lib/
+    ├── api/          # axios client + endpoint modules
+    ├── hooks/        # TanStack Query hooks
+    ├── store/        # Zustand stores
+    ├── types/        # TypeScript types
+    ├── validators/   # Zod schemas
+    └── utils/        # format, rating helpers
+```

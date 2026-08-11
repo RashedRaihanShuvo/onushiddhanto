@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Trophy, BarChart2, Users, LogOut, User } from 'lucide-react';
+import { BookOpen, Trophy, BarChart2, Users, LogOut, User, ShieldCheck } from 'lucide-react';
 import { useAuthStore } from '@/lib/store/auth.store';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { getRatingInfo } from '@/lib/utils/rating';
@@ -19,6 +19,7 @@ export function Navbar() {
   const { user } = useAuthStore();
   const { logout } = useAuth();
   const ratingInfo = user ? getRatingInfo(user.overallRating ?? 0) : null;
+  const isAdmin = user?.role === 'ADMIN' || user?.role === 'PROBLEM_SETTER';
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-sm">
@@ -44,6 +45,19 @@ export function Navbar() {
               {label}
             </Link>
           ))}
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium font-bengali transition-colors
+                ${pathname.startsWith('/admin')
+                  ? 'bg-amber-50 text-amber-700'
+                  : 'text-amber-600 hover:bg-amber-50 hover:text-amber-700'
+                }`}
+            >
+              <ShieldCheck className="h-4 w-4" />
+              অ্যাডমিন
+            </Link>
+          )}
         </nav>
 
         {/* User menu */}
