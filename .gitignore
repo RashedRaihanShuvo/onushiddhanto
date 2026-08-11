@@ -59,3 +59,8 @@ nbdist/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ===== Local-only project documents =====
+build_pptx.py
+Project_Book_Data.docx
+Project_Book_Data.html
